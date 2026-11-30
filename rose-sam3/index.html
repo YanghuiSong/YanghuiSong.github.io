@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ROSE-SAM3: Response-Oriented Prompt Selection for Open-Vocabulary Remote Sensing Segmentation.">
+<title>ROSE-SAM3 — Research Project</title>
+<link rel="stylesheet" href="site.css">
+<script src="case-data.js" defer></script>
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#overview">Skip to content</a>
+<header><div class="reading" aria-hidden="true"></div><div class="bar wrap">
+<a class="wordmark" href="#overview">ROSE<span> / </span>SAM3</a>
+<nav aria-label="On this page"><a href="#showcase">Demo</a><a href="#method">Method</a><a href="#results">Results</a><a href="#reproduce">Reproduce</a></nav>
+<a class="link code" href="https://github.com/YanghuiSong/ROSE-SAM3">GitHub</a>
+</div></header>
+<main>
+<section id="overview" class="intro">
+<div class="wrap">
+<p class="kicker">Remote sensing · Open-vocabulary segmentation</p>
+<h1>ROSE<span>–</span>SAM3</h1>
+<p class="subtitle">Response-Oriented Prompt Selection for<br class="desktop"> Open-Vocabulary Remote Sensing Segmentation</p>
+<p class="authors">Yanghui Song, Chengfu Yang, Yongpeng Wen, Zhanxuan Hu, Wei Lu, Qi Ming, Nanqing Liu, and Heng-Chao Li</p>
+<div class="intro-links"><a class="link primary" href="https://arxiv.org/abs/2611.28112">Paper · arXiv</a><a class="link" href="https://github.com/YanghuiSong/ROSE-SAM3">View the code</a><a class="link" href="#showcase">See segmentation examples</a></div>
+<div class="status">
+<div><strong>57.3<span>%</span></strong><small>Clean mIoU · eight datasets</small></div>
+<div><strong>55.9<span>%</span></strong><small>RS-OVSS-C mIoU · eight datasets</small></div>
+<div><strong>0</strong><small>Model weight updates</small></div>
+</div>
+</div>
+</section>
+<section class="showcase" id="showcase"><div class="wrap chapter">
+<div class="section-top"><p class="kicker">Segmentation showcase</p><div><h2>Same scene. Different prompts.</h2><p class="summary">Play the sequence to compare the aerial image, both complete segmentation outputs, and ground truth. Both predictions use the released SICH pipeline; only the prompt vocabulary changes.</p></div></div>
+<div class="stage-layout">
+<div class="scene-picker" role="group" aria-label="Segmentation scenes">
+</div>
+<figure class="showcase-player">
+<div class="scene-image">
+<img data-scene-layer="input" src="assets/vaihingen-input.webp" alt="Matched aerial image">
+<img data-scene-layer="native" src="assets/vaihingen-native.webp" alt="Full segmentation using native prompts and SICH">
+<img data-scene-layer="selected" data-active src="assets/vaihingen-selected.webp" alt="Full ROSE-SAM3 segmentation using the compiled PromptBank and SICH">
+<img data-scene-layer="reference" src="assets/vaihingen-reference.webp" alt="Full ground-truth segmentation">
+</div>
+<div class="player-controls">
+<button id="scene-play" type="button" aria-pressed="false">Play sequence</button>
+<div class="layer-picker" role="group" aria-label="Prediction layer"><button data-layer="input" aria-pressed="false">Input</button><button data-layer="native" aria-pressed="false">Native + SICH</button><button data-layer="selected" aria-pressed="true">ROSE-SAM3</button><button data-layer="reference" aria-pressed="false">Ground truth</button></div>
+</div>
+<figcaption id="scene-status" aria-live="polite">Vaihingen · ROSE-SAM3</figcaption>
+<p id="scene-scores" class="scene-note"></p>
+<p class="scene-note">Selected from paired SICH runs using per-image mIoU and its gain. The metric averages classes with nonzero prediction–ground-truth union on each tile, excluding ignored pixels. These are not dataset-level scores.</p>
+</figure></div>
+</div></section>
+<section class="wrap chapter" id="method">
+<div class="section-top"><p class="kicker">Method</p><div><h2>Choose the prompts before inference.</h2>
+<p class="summary">ROSE-SAM3 uses frozen SAM 3 responses on unlabeled target-domain images to select a PromptBank. At inference, that bank stays fixed, and semantic and instance responses are combined before assigning pixel labels.</p></div></div>
+<figure class="paper-figure"><a href="assets/method.png" data-zoom aria-label="Enlarge the original method diagram"><img src="assets/method.png" alt="Original manuscript overview: data preparation, offline response-guided DAG selection, and online semantic-instance inference"></a><figcaption><span>Paper overview · Fig. 2</span><span>Click to inspect the original figure</span></figcaption></figure>
+<details class="under"><summary>Inspect the prompt response maps</summary><p>Compare the native and selected PromptBank responses on identical query images.</p><a href="assets/responses.png" data-zoom><img loading="lazy" src="assets/responses.png" alt="The paper's native and DAG-selected response maps, differences, and ground truth"></a></details>
+</section>
+<section class="evidence" id="results"><div class="wrap chapter">
+<div class="section-top"><p class="kicker">Results</p><div><h2>From clean scenes to corrupted inputs.</h2>
+<p class="summary">Explore the original qualitative grids and benchmark tables. The scores here follow the supplied manuscript revision; the linked arXiv preprint may report a different evaluation revision.</p></div></div>
+<div class="results-switch" role="group" aria-label="Evaluation setting"><button aria-pressed="true" data-mode="clean">Clean imagery</button><button aria-pressed="false" data-mode="corrupt">Controlled corruptions</button></div>
+<div class="evidence-content" id="clean">
+<div class="result-heading"><span>Clean-image evaluation</span><strong>57.3% <small>mean mIoU</small></strong></div>
+<figure class="paper-figure"><a href="assets/clean.png" data-zoom><img src="assets/clean.png" alt="Original qualitative comparisons across methods for seven clean remote-sensing examples"></a><figcaption><span>Clean qualitative comparison · Fig. 7</span><span>Click to enlarge</span></figcaption></figure>
+<details class="under"><summary>View the clean benchmark table</summary><a href="assets/clean-table.png" data-zoom><img loading="lazy" src="assets/clean-table.png" alt="Table I from the paper: eight clean benchmark results"></a></details>
+</div>
+<div class="evidence-content" id="corrupt">
+<div class="result-heading"><span>RS-OVSS-C · six severity-3 corruptions</span><strong>55.9% <small>mean mIoU</small></strong></div>
+<figure class="paper-figure"><a href="assets/corrupt.png" data-zoom><img loading="lazy" src="assets/corrupt.png" alt="Original qualitative comparison for Gaussian noise, fog, stripe artifacts, shadow, downsampling, and motion blur"></a><figcaption><span>Controlled-corruption qualitative comparison · Fig. 11</span><span>Click to enlarge</span></figcaption></figure>
+<details class="under"><summary>View the corruption benchmark table</summary><a href="assets/corruption-table.png" data-zoom><img loading="lazy" src="assets/corruption-table.png" alt="Table VI from the paper: comparison across six corruptions averaged over eight datasets"></a></details>
+</div></div></section>
+<section class="wrap chapter" id="reproduce"><div class="section-top"><p class="kicker">Open source</p><div><h2>Reproduce the results.</h2><p class="summary">Follow the repository for SAM 3 weights, dependencies, and dataset preparation.</p><pre><code>git clone https://github.com/YanghuiSong/ROSE-SAM3.git
+cd ROSE-SAM3
+bash scripts/run_main_table.sh</code></pre><a class="link primary" href="https://github.com/YanghuiSong/ROSE-SAM3">Repository and instructions</a></div></div></section>
+</main>
+<footer class="wrap"><strong>ROSE-SAM3</strong><span>Built on <a href="https://github.com/facebookresearch/sam3">SAM 3</a> and the <a href="https://github.com/likyoo/SegEarth-OV">SegEarth-OV</a> evaluation ecosystem.</span></footer>
+<dialog id="figure-dialog" aria-label="Enlarged original figure"><button type="button">Close</button><img alt=""></dialog>
+</body></html>
