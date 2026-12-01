@@ -5,77 +5,332 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="ROSE-SAM3: Response-Oriented Prompt Selection for Open-Vocabulary Remote Sensing Segmentation.">
 <title>ROSE-SAM3 — Research Project</title>
+<script>document.documentElement.classList.add("js");</script>
 <link rel="stylesheet" href="site.css">
 <script src="case-data.js" defer></script>
 <script src="site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#overview">Skip to content</a>
-<header><div class="reading" aria-hidden="true"></div><div class="bar wrap">
-<a class="wordmark" href="#overview">ROSE<span> / </span>SAM3</a>
-<nav aria-label="On this page"><a href="#showcase">Demo</a><a href="#method">Method</a><a href="#results">Results</a><a href="#reproduce">Reproduce</a></nav>
-<a class="link code" href="https://github.com/YanghuiSong/ROSE-SAM3">GitHub</a>
-</div></header>
+
+<header id="site-header">
+  <div class="reading" aria-hidden="true"></div>
+  <div class="bar wrap">
+    <a class="wordmark" href="#overview">ROSE<span> / </span>SAM3</a>
+    <nav aria-label="On this page">
+      <span class="nav-indicator" aria-hidden="true"></span>
+      <a href="#showcase">Demo</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#reproduce">Reproduce</a>
+    </nav>
+    <a class="link code" href="https://github.com/YanghuiSong/ROSE-SAM3">GitHub</a>
+  </div>
+</header>
+
 <main>
-<section id="overview" class="intro">
-<div class="wrap">
-<p class="kicker">Remote sensing · Open-vocabulary segmentation</p>
-<h1>ROSE<span>–</span>SAM3</h1>
-<p class="subtitle">Response-Oriented Prompt Selection for<br class="desktop"> Open-Vocabulary Remote Sensing Segmentation</p>
-<p class="authors">Yanghui Song, Chengfu Yang, Yongpeng Wen, Zhanxuan Hu, Wei Lu, Qi Ming, Nanqing Liu, and Heng-Chao Li</p>
-<div class="intro-links"><a class="link primary" href="https://arxiv.org/abs/2611.28112">Paper · arXiv</a><a class="link" href="https://github.com/YanghuiSong/ROSE-SAM3">View the code</a><a class="link" href="#showcase">See segmentation examples</a></div>
-<div class="status">
-<div><strong>57.3<span>%</span></strong><small>Clean mIoU · eight datasets</small></div>
-<div><strong>55.9<span>%</span></strong><small>RS-OVSS-C mIoU · eight datasets</small></div>
-<div><strong>0</strong><small>Model weight updates</small></div>
-</div>
-</div>
-</section>
-<section class="showcase" id="showcase"><div class="wrap chapter">
-<div class="section-top"><p class="kicker">Segmentation showcase</p><div><h2>Same scene. Different prompts.</h2><p class="summary">Play the sequence to compare the aerial image, both complete segmentation outputs, and ground truth. Both predictions use the released SICH pipeline; only the prompt vocabulary changes.</p></div></div>
-<div class="stage-layout">
-<div class="scene-picker" role="group" aria-label="Segmentation scenes">
-</div>
-<figure class="showcase-player">
-<div class="scene-image">
-<img data-scene-layer="input" src="assets/vaihingen-input.webp" alt="Matched aerial image">
-<img data-scene-layer="native" src="assets/vaihingen-native.webp" alt="Full segmentation using native prompts and SICH">
-<img data-scene-layer="selected" data-active src="assets/vaihingen-selected.webp" alt="Full ROSE-SAM3 segmentation using the compiled PromptBank and SICH">
-<img data-scene-layer="reference" src="assets/vaihingen-reference.webp" alt="Full ground-truth segmentation">
-</div>
-<div class="player-controls">
-<button id="scene-play" type="button" aria-pressed="false">Play sequence</button>
-<div class="layer-picker" role="group" aria-label="Prediction layer"><button data-layer="input" aria-pressed="false">Input</button><button data-layer="native" aria-pressed="false">Native + SICH</button><button data-layer="selected" aria-pressed="true">ROSE-SAM3</button><button data-layer="reference" aria-pressed="false">Ground truth</button></div>
-</div>
-<figcaption id="scene-status" aria-live="polite">Vaihingen · ROSE-SAM3</figcaption>
-<p id="scene-scores" class="scene-note"></p>
-<p class="scene-note">Selected from paired SICH runs using per-image mIoU and its gain. The metric averages classes with nonzero prediction–ground-truth union on each tile, excluding ignored pixels. These are not dataset-level scores.</p>
-</figure></div>
-</div></section>
-<section class="wrap chapter" id="method">
-<div class="section-top"><p class="kicker">Method</p><div><h2>Choose the prompts before inference.</h2>
-<p class="summary">ROSE-SAM3 uses frozen SAM 3 responses on unlabeled target-domain images to select a PromptBank. At inference, that bank stays fixed, and semantic and instance responses are combined before assigning pixel labels.</p></div></div>
-<figure class="paper-figure"><a href="assets/method.png" data-zoom aria-label="Enlarge the original method diagram"><img src="assets/method.png" alt="Original manuscript overview: data preparation, offline response-guided DAG selection, and online semantic-instance inference"></a><figcaption><span>Paper overview · Fig. 2</span><span>Click to inspect the original figure</span></figcaption></figure>
-<details class="under"><summary>Inspect the prompt response maps</summary><p>Compare the native and selected PromptBank responses on identical query images.</p><a href="assets/responses.png" data-zoom><img loading="lazy" src="assets/responses.png" alt="The paper's native and DAG-selected response maps, differences, and ground truth"></a></details>
-</section>
-<section class="evidence" id="results"><div class="wrap chapter">
-<div class="section-top"><p class="kicker">Results</p><div><h2>From clean scenes to corrupted inputs.</h2>
-<p class="summary">Explore the original qualitative grids and benchmark tables. The scores here follow the supplied manuscript revision; the linked arXiv preprint may report a different evaluation revision.</p></div></div>
-<div class="results-switch" role="group" aria-label="Evaluation setting"><button aria-pressed="true" data-mode="clean">Clean imagery</button><button aria-pressed="false" data-mode="corrupt">Controlled corruptions</button></div>
-<div class="evidence-content" id="clean">
-<div class="result-heading"><span>Clean-image evaluation</span><strong>57.3% <small>mean mIoU</small></strong></div>
-<figure class="paper-figure"><a href="assets/clean.png" data-zoom><img src="assets/clean.png" alt="Original qualitative comparisons across methods for seven clean remote-sensing examples"></a><figcaption><span>Clean qualitative comparison · Fig. 7</span><span>Click to enlarge</span></figcaption></figure>
-<details class="under"><summary>View the clean benchmark table</summary><a href="assets/clean-table.png" data-zoom><img loading="lazy" src="assets/clean-table.png" alt="Table I from the paper: eight clean benchmark results"></a></details>
-</div>
-<div class="evidence-content" id="corrupt">
-<div class="result-heading"><span>RS-OVSS-C · six severity-3 corruptions</span><strong>55.9% <small>mean mIoU</small></strong></div>
-<figure class="paper-figure"><a href="assets/corrupt.png" data-zoom><img loading="lazy" src="assets/corrupt.png" alt="Original qualitative comparison for Gaussian noise, fog, stripe artifacts, shadow, downsampling, and motion blur"></a><figcaption><span>Controlled-corruption qualitative comparison · Fig. 11</span><span>Click to enlarge</span></figcaption></figure>
-<details class="under"><summary>View the corruption benchmark table</summary><a href="assets/corruption-table.png" data-zoom><img loading="lazy" src="assets/corruption-table.png" alt="Table VI from the paper: comparison across six corruptions averaged over eight datasets"></a></details>
-</div></div></section>
-<section class="wrap chapter" id="reproduce"><div class="section-top"><p class="kicker">Open source</p><div><h2>Reproduce the results.</h2><p class="summary">Follow the repository for SAM 3 weights, dependencies, and dataset preparation.</p><pre><code>git clone https://github.com/YanghuiSong/ROSE-SAM3.git
+  <section id="overview" class="intro">
+    <!-- Subtle remote-sensing topographic contours & orbital coordinate motif -->
+    <div class="topo-backdrop" aria-hidden="true">
+      <svg class="topo-svg" viewBox="0 0 960 620" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMaxYMin slice">
+        <defs>
+          <radialGradient id="topo-fade" cx="76%" cy="22%" r="64%">
+            <stop offset="0%" stop-color="#146c58" stop-opacity="0.16"/>
+            <stop offset="55%" stop-color="#146c58" stop-opacity="0.06"/>
+            <stop offset="100%" stop-color="#146c58" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="960" height="620" fill="url(#topo-fade)"/>
+        <g class="topo-contours" stroke="#146c58" stroke-linecap="round">
+          <path class="contour c1" d="M510 -30 C590 70, 680 120, 810 110 C900 103, 955 155, 990 210" stroke-width="1.1" stroke-opacity="0.18"/>
+          <path class="contour c2" d="M440 -20 C540 120, 650 185, 820 175 C915 168, 965 235, 1000 300" stroke-width="1.1" stroke-opacity="0.15"/>
+          <path class="contour c3" d="M370 -10 C490 175, 625 255, 825 245 C925 240, 975 315, 1010 385" stroke-width="1" stroke-opacity="0.12"/>
+          <path class="contour c4" d="M300 0 C445 235, 600 330, 835 320 C930 315, 980 390, 1015 470" stroke-width="0.95" stroke-opacity="0.09"/>
+          <path class="contour c5" d="M585 -25 C645 45, 725 68, 825 58 C895 50, 945 85, 980 130" stroke-width="1" stroke-opacity="0.2" stroke-dasharray="4 6"/>
+        </g>
+        <!-- Subtle geospatial reticle & orbital telemetry dots -->
+        <g class="topo-reticle" stroke="#146c58" stroke-opacity="0.22">
+          <circle cx="755" cy="148" r="46" stroke-width="0.9" stroke-dasharray="3 5"/>
+          <circle cx="755" cy="148" r="82" stroke-width="0.7" stroke-opacity="0.13"/>
+          <line x1="755" y1="88" x2="755" y2="108" stroke-width="0.9"/>
+          <line x1="755" y1="188" x2="755" y2="208" stroke-width="0.9"/>
+          <line x1="695" y1="148" x2="715" y2="148" stroke-width="0.9"/>
+          <line x1="795" y1="148" x2="815" y2="148" stroke-width="0.9"/>
+          <circle class="reticle-pulse" cx="755" cy="148" r="3.5" fill="#146c58" fill-opacity="0.55" stroke="none"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="wrap intro-inner">
+      <p class="kicker hero-stagger" style="--stagger:0"><span class="live-dot" aria-hidden="true"></span>Remote sensing · Open-vocabulary segmentation</p>
+      <h1 class="hero-stagger" style="--stagger:1">ROSE<span class="dash">–</span>SAM3</h1>
+      <p class="subtitle hero-stagger" style="--stagger:2">Response-Oriented Prompt Selection for<br class="desktop"> Open-Vocabulary Remote Sensing Segmentation</p>
+      <p class="authors hero-stagger" style="--stagger:3">Yanghui Song, Chengfu Yang, Yongpeng Wen, Zhanxuan Hu, Wei Lu, Qi Ming, Nanqing Liu, and Heng-Chao Li</p>
+      <div class="intro-links hero-stagger" style="--stagger:4">
+        <a class="link primary" href="https://arxiv.org/abs/2611.28112"><span>Paper · arXiv</span><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="link" href="https://github.com/YanghuiSong/ROSE-SAM3"><span>View the code</span></a>
+        <a class="link ghost" href="#showcase"><span>See segmentation examples</span><span class="arrow down" aria-hidden="true">↓</span></a>
+      </div>
+      <div class="status hero-stagger" style="--stagger:5">
+        <div class="kpi-card">
+          <strong><span class="kpi-num" data-count-to="57.3" data-decimals="1">57.3</span><span class="unit">%</span></strong>
+          <div class="kpi-bar" aria-hidden="true"><span style="--kpi-fill:57.3%"></span></div>
+          <small>Clean mIoU · eight datasets</small>
+        </div>
+        <div class="kpi-card">
+          <strong><span class="kpi-num" data-count-to="55.9" data-decimals="1">55.9</span><span class="unit">%</span></strong>
+          <div class="kpi-bar" aria-hidden="true"><span style="--kpi-fill:55.9%"></span></div>
+          <small>RS-OVSS-C mIoU · eight datasets</small>
+        </div>
+        <div class="kpi-card">
+          <strong><span class="kpi-num" data-count-to="0" data-decimals="0">0</span><span class="kpi-pill">Frozen SAM 3</span></strong>
+          <div class="kpi-bar frozen" aria-hidden="true"><span></span></div>
+          <small>Model weight updates</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="showcase" id="showcase">
+    <div class="wrap chapter">
+      <div class="section-top reveal">
+        <p class="kicker">Segmentation showcase</p>
+        <div>
+          <h2>Same scene. Different prompts.</h2>
+          <p class="summary">Drag the split curtain to compare native vs. ROSE-SAM3 prompts pixel-for-pixel, or play the full four-layer sequence. Both predictions run the released SICH pipeline; only the prompt vocabulary changes.</p>
+        </div>
+      </div>
+
+      <div class="stage-layout reveal">
+        <div class="scene-picker" role="group" aria-label="Segmentation scenes"></div>
+
+        <figure class="showcase-player">
+          <div class="scene-image" id="scene-stage" data-view="compare" style="--split:52%">
+            <img data-scene-layer="input" src="assets/vaihingen-input.webp" alt="Matched aerial image">
+            <img data-scene-layer="native" src="assets/vaihingen-native.webp" alt="Full segmentation using native prompts and SICH">
+            <img data-scene-layer="selected" data-active src="assets/vaihingen-selected.webp" alt="Full ROSE-SAM3 segmentation using the compiled PromptBank and SICH">
+            <img data-scene-layer="reference" src="assets/vaihingen-reference.webp" alt="Full ground-truth segmentation">
+
+            <!-- Optical scan sweep beam triggered on layer transitions -->
+            <div class="scan-beam" id="scan-beam" aria-hidden="true"></div>
+
+            <!-- Interactive Split-Wipe Curtain (Native + SICH vs ROSE-SAM3) -->
+            <div class="split-overlay" id="split-overlay" aria-hidden="false">
+              <span class="split-tag left" id="split-tag-left">Native + SICH</span>
+              <span class="split-tag right" id="split-tag-right">ROSE-SAM3</span>
+              <div class="split-divider" id="split-divider" role="slider" tabindex="0"
+                   aria-label="Compare Native + SICH and ROSE-SAM3 segmentation"
+                   aria-valuemin="5" aria-valuemax="95" aria-valuenow="52">
+                <span class="split-handle" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M5.5 4L2.5 8L5.5 12M10.5 4L13.5 8L10.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+            </div>
+
+            <!-- Live playback sequence progress bar -->
+            <div class="play-progress" aria-hidden="true"><span id="play-progress-fill"></span></div>
+          </div>
+
+          <div class="player-controls">
+            <div class="control-left">
+              <button id="scene-compare" type="button" aria-pressed="true" class="compare-btn">
+                <span class="btn-icon" aria-hidden="true">⇄</span> Split compare
+              </button>
+              <button id="scene-play" type="button" aria-pressed="false">
+                <span class="btn-icon" aria-hidden="true">▶</span> <span class="play-label">Play sequence</span>
+              </button>
+            </div>
+            <div class="layer-picker" role="group" aria-label="Prediction layer">
+              <button data-layer="input" aria-pressed="false">Input</button>
+              <button data-layer="native" aria-pressed="false">Native + SICH</button>
+              <button data-layer="selected" aria-pressed="false">ROSE-SAM3</button>
+              <button data-layer="reference" aria-pressed="false">Ground truth</button>
+            </div>
+          </div>
+
+          <div class="scene-telemetry">
+            <div class="telemetry-head">
+              <figcaption id="scene-status" aria-live="polite">Vaihingen · Split compare (Native + SICH ⇄ ROSE-SAM3)</figcaption>
+              <span id="scene-gain-badge" class="gain-badge">+9.4 pp</span>
+            </div>
+            <div class="miou-meter" aria-label="Single-image mIoU comparison">
+              <div class="miou-row">
+                <span class="miou-label">Native + SICH</span>
+                <div class="miou-track"><span id="meter-native" class="miou-fill native"></span></div>
+                <strong id="val-native" class="miou-val">69.0%</strong>
+              </div>
+              <div class="miou-row">
+                <span class="miou-label">ROSE-SAM3</span>
+                <div class="miou-track"><span id="meter-full" class="miou-fill full"></span></div>
+                <strong id="val-full" class="miou-val accent">78.4%</strong>
+              </div>
+            </div>
+            <p id="scene-scores" class="sr-only"></p>
+            <p class="scene-note">Selected from paired SICH runs using per-image mIoU and its gain. The metric averages classes with nonzero prediction–ground-truth union on each tile, excluding ignored pixels. These are not dataset-level scores.</p>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap chapter" id="method">
+    <div class="section-top reveal">
+      <p class="kicker">Method</p>
+      <div>
+        <h2>Choose the prompts before inference.</h2>
+        <p class="summary">ROSE-SAM3 uses frozen SAM 3 responses on unlabeled target-domain images to select a PromptBank. At inference, that bank stays fixed, and semantic and instance responses are combined before assigning pixel labels.</p>
+      </div>
+    </div>
+
+    <!-- Animated 3-stage pipeline summary ribbon -->
+    <div class="pipeline-strip reveal" aria-label="ROSE-SAM3 three-stage workflow">
+      <article class="pipe-step" style="--step-delay:0ms">
+        <div class="pipe-num">01<span>Offline probing</span></div>
+        <h3>Frozen SAM 3 Responses</h3>
+        <p>Evaluate candidate vocabulary prompts against native anchors across unlabeled target-domain folds with zero weight updates.</p>
+      </article>
+      <div class="pipe-connector" aria-hidden="true"><span class="signal-pulse"></span></div>
+      <article class="pipe-step" style="--step-delay:110ms">
+        <div class="pipe-num">02<span>DAG selection</span></div>
+        <h3>Response-Guided PromptBank</h3>
+        <p>Filter prompts by response fidelity, domain matchability, competition protection, and cross-partition agreement.</p>
+      </article>
+      <div class="pipe-connector" aria-hidden="true"><span class="signal-pulse delay"></span></div>
+      <article class="pipe-step" style="--step-delay:220ms">
+        <div class="pipe-num">03<span>Online SICH</span></div>
+        <h3>Semantic–Instance Fusion</h3>
+        <p>Lock the compiled PromptBank and combine frozen semantic and instance responses for crisp pixel-level segmentation.</p>
+      </article>
+    </div>
+
+    <figure class="paper-figure reveal">
+      <a href="assets/method.png" data-zoom aria-label="Enlarge the original method diagram">
+        <span class="zoom-hint" aria-hidden="true">Inspect figure ↗</span>
+        <img src="assets/method.png" alt="Original manuscript overview: data preparation, offline response-guided DAG selection, and online semantic-instance inference">
+      </a>
+      <figcaption><span>Paper overview · Fig. 2</span><span>Click to inspect the original figure</span></figcaption>
+    </figure>
+
+    <details class="under reveal">
+      <summary><span>Inspect the prompt response maps</span><span class="chev" aria-hidden="true"></span></summary>
+      <div class="details-body">
+        <p>Compare the native and selected PromptBank responses on identical query images.</p>
+        <a href="assets/responses.png" data-zoom class="under-figure">
+          <span class="zoom-hint" aria-hidden="true">Inspect figure ↗</span>
+          <img loading="lazy" src="assets/responses.png" alt="The paper's native and DAG-selected response maps, differences, and ground truth">
+        </a>
+      </div>
+    </details>
+  </section>
+
+  <section class="evidence" id="results">
+    <div class="wrap chapter">
+      <div class="section-top reveal">
+        <p class="kicker">Results</p>
+        <div>
+          <h2>From clean scenes to corrupted inputs.</h2>
+          <p class="summary">Explore the original qualitative grids and benchmark tables. The scores here follow the supplied manuscript revision; the linked arXiv preprint may report a different evaluation revision.</p>
+        </div>
+      </div>
+
+      <div class="results-toolbar reveal">
+        <div class="results-switch" role="group" aria-label="Evaluation setting">
+          <button aria-pressed="true" data-mode="clean">Clean imagery</button>
+          <button aria-pressed="false" data-mode="corrupt">Controlled corruptions</button>
+        </div>
+        <span class="robustness-chip" title="Mean mIoU change from clean to severity-3 corrupted evaluation">
+          <span class="chip-dot" aria-hidden="true"></span>
+          Only −1.4 pp under 6 severity-3 corruptions
+        </span>
+      </div>
+
+      <div class="evidence-content" id="clean">
+        <div class="result-heading">
+          <span>Clean-image evaluation · 8 remote-sensing datasets</span>
+          <strong>57.3% <small>mean mIoU</small></strong>
+        </div>
+        <figure class="paper-figure">
+          <a href="assets/clean.png" data-zoom aria-label="Enlarge clean qualitative comparison">
+            <span class="zoom-hint" aria-hidden="true">Inspect figure ↗</span>
+            <img src="assets/clean.png" alt="Original qualitative comparisons across methods for seven clean remote-sensing examples">
+          </a>
+          <figcaption><span>Clean qualitative comparison · Fig. 7</span><span>Click to enlarge</span></figcaption>
+        </figure>
+        <details class="under">
+          <summary><span>View the clean benchmark table</span><span class="chev" aria-hidden="true"></span></summary>
+          <div class="details-body">
+            <a href="assets/clean-table.png" data-zoom class="under-figure">
+              <span class="zoom-hint" aria-hidden="true">Inspect table ↗</span>
+              <img loading="lazy" src="assets/clean-table.png" alt="Table I from the paper: eight clean benchmark results">
+            </a>
+          </div>
+        </details>
+      </div>
+
+      <div class="evidence-content" id="corrupt" hidden>
+        <div class="result-heading">
+          <span>RS-OVSS-C · six severity-3 corruptions</span>
+          <strong>55.9% <small>mean mIoU</small></strong>
+        </div>
+        <figure class="paper-figure">
+          <a href="assets/corrupt.png" data-zoom aria-label="Enlarge controlled-corruption qualitative comparison">
+            <span class="zoom-hint" aria-hidden="true">Inspect figure ↗</span>
+            <img loading="lazy" src="assets/corrupt.png" alt="Original qualitative comparison for Gaussian noise, fog, stripe artifacts, shadow, downsampling, and motion blur">
+          </a>
+          <figcaption><span>Controlled-corruption qualitative comparison · Fig. 11</span><span>Click to enlarge</span></figcaption>
+        </figure>
+        <details class="under">
+          <summary><span>View the corruption benchmark table</span><span class="chev" aria-hidden="true"></span></summary>
+          <div class="details-body">
+            <a href="assets/corruption-table.png" data-zoom class="under-figure">
+              <span class="zoom-hint" aria-hidden="true">Inspect table ↗</span>
+              <img loading="lazy" src="assets/corruption-table.png" alt="Table VI from the paper: comparison across six corruptions averaged over eight datasets">
+            </a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap chapter" id="reproduce">
+    <div class="section-top reveal">
+      <p class="kicker">Open source</p>
+      <div>
+        <h2>Reproduce the results.</h2>
+        <p class="summary">Follow the repository for SAM 3 weights, dependencies, and dataset preparation.</p>
+        <div class="code-card">
+          <div class="code-bar">
+            <span class="code-lang">bash · quickstart</span>
+            <button type="button" class="copy-btn" id="copy-cli" aria-label="Copy quickstart commands">Copy</button>
+          </div>
+          <pre><code id="cli-snippet">git clone https://github.com/YanghuiSong/ROSE-SAM3.git
 cd ROSE-SAM3
-bash scripts/run_main_table.sh</code></pre><a class="link primary" href="https://github.com/YanghuiSong/ROSE-SAM3">Repository and instructions</a></div></div></section>
+bash scripts/run_main_table.sh</code></pre>
+        </div>
+        <a class="link primary" href="https://github.com/YanghuiSong/ROSE-SAM3"><span>Repository and instructions</span><span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
 </main>
-<footer class="wrap"><strong>ROSE-SAM3</strong><span>Built on <a href="https://github.com/facebookresearch/sam3">SAM 3</a> and the <a href="https://github.com/likyoo/SegEarth-OV">SegEarth-OV</a> evaluation ecosystem.</span></footer>
-<dialog id="figure-dialog" aria-label="Enlarged original figure"><button type="button">Close</button><img alt=""></dialog>
-</body></html>
+
+<footer class="wrap">
+  <strong>ROSE-SAM3</strong>
+  <span>Built on <a href="https://github.com/facebookresearch/sam3">SAM 3</a> and the <a href="https://github.com/likyoo/SegEarth-OV">SegEarth-OV</a> evaluation ecosystem.</span>
+</footer>
+
+<dialog id="figure-dialog" aria-label="Enlarged original figure">
+  <div class="dialog-bar">
+    <span class="dialog-caption" id="dialog-caption">Original figure</span>
+    <div class="dialog-actions">
+      <button type="button" id="dialog-zoom-toggle" aria-pressed="false">Zoom 1.8×</button>
+      <button type="button" id="dialog-close">Close</button>
+    </div>
+  </div>
+  <div class="dialog-viewport" id="dialog-viewport">
+    <img alt="">
+  </div>
+</dialog>
+</body>
+</html>
