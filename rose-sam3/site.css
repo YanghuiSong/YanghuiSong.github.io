@@ -363,13 +363,13 @@ header.scrolled {
 
 .brand-rose-ring {
   transform-box: fill-box;
-  transform-origin: center;
+  transform-origin: 50% 92%;
   transform: rotate(var(--rose-rot, 0deg));
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .wordmark:hover .brand-rose-ring {
-  transform: rotate(calc(var(--rose-rot, 0deg) + 45deg));
+  transform: rotate(calc(var(--rose-rot, 0deg) + 8deg)) scale(1.08);
 }
 
 nav {
@@ -2150,8 +2150,8 @@ dialog img.zoomed {
     letter-spacing: 0;
   }
   .brand-rose {
-    width: 17px;
-    height: 17px;
+    width: 21px;
+    height: 21px;
   }
   nav {
     gap: 0.48rem;

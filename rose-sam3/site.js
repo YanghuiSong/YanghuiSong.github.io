@@ -298,7 +298,8 @@
     const ratio = limit > 0 ? Math.min(1, Math.max(0, top / limit)) : 0;
     document.documentElement.style.setProperty("--progress", (ratio * 100).toFixed(2) + "%");
     if (!motion.matches) {
-      document.documentElement.style.setProperty("--rose-rot", (ratio * 180).toFixed(1) + "deg");
+      const sway = Math.sin(ratio * Math.PI * 3) * 7;
+      document.documentElement.style.setProperty("--rose-rot", sway.toFixed(2) + "deg");
     }
     if (header) header.classList.toggle("scrolled", top > 24);
 

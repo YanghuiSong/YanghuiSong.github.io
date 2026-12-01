@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="ROSE-SAM3: Response-Oriented Prompt Selection for Open-Vocabulary Remote Sensing Segmentation.">
 <title>ROSE-SAM3 — Research Project</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23132620'/%3E%3Cpath d='M16 5 C21 5 26 9 26 15 C26 22 20 26 16 26 C12 26 6 22 6 15 C6 9 11 5 16 5 Z' fill='%23b83b4d'/%3E%3Cpath d='M16 8 C20 8 23 11 23 15.5 C23 20 19.5 23 16 23 C12.5 23 9 20 9 15.5 C9 11 12 8 16 8 Z' fill='%23d86272'/%3E%3Cpath d='M16 11 C18.5 11 20 13 20 15.5 C20 18 18 19.8 16 19.8 C14 19.8 12 18 12 15.5 C12 13 13.5 11 16 11 Z' fill='%23f4b5be'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M18 22 C18 26 17.2 30 16.2 34' stroke='%23146c58' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3Cpath d='M17.5 27 C12 26.5 8 23.8 6 20 C10.5 20 14.5 22.2 17.5 26 Z' fill='%2319826a'/%3E%3Cpath d='M18 29 C23 28.5 27.5 26 29.5 22.5 C25 22.2 21 24.4 18 28 Z' fill='%23146c58'/%3E%3Cpath d='M18 5 C24 5 28 9.5 27.2 15 C26.4 20 22.5 22.5 18 22.5 C13.5 22.5 9.6 20 8.8 15 C8 9.5 12 5 18 5 Z' fill='%23991f34'/%3E%3Cpath d='M10 13.5 C9.5 9.5 13 6.8 16.5 8.2 C19.5 9.4 20.5 14 17.5 17.8 C14.5 21 10.5 18 10 13.5 Z' fill='%23c8374e'/%3E%3Cpath d='M26 13.5 C26.5 9.5 23 6.8 19.5 8.2 C16.5 9.4 15.5 14 18.5 17.8 C21.5 21 25.5 18 26 13.5 Z' fill='%23dc4d62'/%3E%3Cpath d='M13.5 10.8 C15 7.2 21 7.2 22.5 10.8 C23.5 13.2 21.5 16.5 18 17.2 C14.5 16.5 12.5 13.2 13.5 10.8 Z' fill='%23ed6b7d'/%3E%3Cpath d='M15.4 11.2 C16.5 8.8 20.2 9.2 20.4 11.6 C20.5 13.5 18.2 14.4 16.6 13.2 C15.6 12.4 16.3 10.8 17.8 11' stroke='%23fde4e8' stroke-width='1.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add("js");</script>
 <link rel="stylesheet" href="site.css">
 <script src="case-data.js" defer></script>
@@ -104,20 +104,44 @@
   <div class="reading" aria-hidden="true"></div>
   <div class="bar wrap">
     <a class="wordmark" href="#overview">
-      <!-- Real Miniature Botanical Rose Emblem -->
-      <svg class="brand-rose" viewBox="-18 -18 36 36" width="24" height="24" fill="none" aria-hidden="true">
+      <!-- Classic Upright Botanical Red Rose Emblem -->
+      <svg class="brand-rose" viewBox="0 0 36 36" width="28" height="28" fill="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="nav-rose-cup" cx="45%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#e55368"/>
+            <stop offset="55%" stop-color="#b82940"/>
+            <stop offset="100%" stop-color="#7c1527"/>
+          </radialGradient>
+          <linearGradient id="nav-rose-front" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f48b99"/>
+            <stop offset="52%" stop-color="#d23f55"/>
+            <stop offset="100%" stop-color="#961e32"/>
+          </linearGradient>
+        </defs>
         <g class="brand-rose-ring">
-          <path d="M-14 4 C-16 -2 -10 -7 -4 -4 C-7 1 -9 6 -14 4 Z" fill="var(--accent)"/>
-          <path d="M14 4 C16 -2 10 -7 4 -4 C7 1 9 6 14 4 Z" fill="var(--accent)"/>
-          <path d="M0 2 C7 -2 12 -9 9 -14 C6 -17 1 -15 0 -13 C-1 -15 -6 -17 -9 -14 C-12 -9 -7 -2 0 2 Z" fill="#a83244"/>
-          <path d="M0 2 C7 -2 12 -9 9 -14 C6 -17 1 -15 0 -13 C-1 -15 -6 -17 -9 -14 C-12 -9 -7 -2 0 2 Z" fill="#b93a4d" transform="rotate(90)"/>
-          <path d="M0 2 C7 -2 12 -9 9 -14 C6 -17 1 -15 0 -13 C-1 -15 -6 -17 -9 -14 C-12 -9 -7 -2 0 2 Z" fill="#a83244" transform="rotate(180)"/>
-          <path d="M0 2 C7 -2 12 -9 9 -14 C6 -17 1 -15 0 -13 C-1 -15 -6 -17 -9 -14 C-12 -9 -7 -2 0 2 Z" fill="#b93a4d" transform="rotate(270)"/>
-          <circle cx="0" cy="0" r="6.8" fill="#d86171"/>
-          <path d="M-3.5 -1 C-2 -5 4 -4.5 4.5 0 C5 3.5 0.5 5 -2.5 3 C-4.5 1.5 -3.5 -2 -0.5 -2.5 C1.5 -2.8 2.5 -0.8 1.4 1" stroke="#fde4e8" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+          <!-- Stem & serrated rose leaves -->
+          <path d="M18 22 C18 26.2 17.2 30.2 16 34.2" stroke="#146c58" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M17.4 27.2 C11.8 26.8 7.8 24.2 5.4 20.2 C10.2 20.2 14.4 22.4 17.4 26.2 Z" fill="#1b826a"/>
+          <path d="M17.4 26.6 C13.6 25 10.2 23.2 7.4 21.2" stroke="#a6dec5" stroke-opacity="0.55" stroke-width="0.7" stroke-linecap="round"/>
+          <path d="M17.8 29.2 C23.2 28.6 27.6 26.2 30 22.4 C25.2 22.2 21.2 24.4 17.8 28.2 Z" fill="#146c58"/>
+          <path d="M17.9 28.6 C21.8 27.2 25.2 25.4 27.8 23.5" stroke="#a6dec5" stroke-opacity="0.5" stroke-width="0.7" stroke-linecap="round"/>
+          <!-- Green calyx cradling rose bud -->
+          <path d="M11.6 19.6 C14 23.4 22 23.4 24.4 19.6 C21.4 21.2 14.6 21.2 11.6 19.6 Z" fill="#146c58"/>
+          <path d="M11.5 19.2 L8.8 16.8 L12.8 18.2 Z" fill="#1b826a"/>
+          <path d="M24.5 19.2 L27.2 16.8 L23.2 18.2 Z" fill="#1b826a"/>
+          <!-- Back rose cup -->
+          <path d="M18 4.4 C24.4 4.4 28.6 9.2 27.6 15.2 C26.6 20.2 22.6 22.4 18 22.4 C13.4 22.4 9.4 20.2 8.4 15.2 C7.4 9.2 11.6 4.4 18 4.4 Z" fill="url(#nav-rose-cup)"/>
+          <!-- Flared side petals -->
+          <path d="M8.8 12.8 C7.8 8.6 11.4 5.8 15.6 7.4 C18.2 8.4 19.2 13.2 16.8 17.6 C14 21 9.6 17.4 8.8 12.8 Z" fill="#c7354c" stroke="#f7b7c0" stroke-opacity="0.38" stroke-width="0.7"/>
+          <path d="M27.2 12.8 C28.2 8.6 24.6 5.8 20.4 7.4 C17.8 8.4 16.8 13.2 19.2 17.6 C22 21 26.4 17.4 27.2 12.8 Z" fill="#d8475d" stroke="#f7b7c0" stroke-opacity="0.42" stroke-width="0.7"/>
+          <!-- Lush curved front cup petal -->
+          <path d="M11.4 13.4 C13.8 10.6 22.2 10.6 24.6 13.4 C25.6 17.6 22.2 21.8 18 22 C13.8 21.8 10.4 17.6 11.4 13.4 Z" fill="url(#nav-rose-front)" stroke="#fde0e4" stroke-opacity="0.45" stroke-width="0.7"/>
+          <!-- High-centered rosebud spiral heart -->
+          <path d="M13.6 9.8 C15 6.4 21 6.4 22.4 9.8 C23.2 12 21.2 14.6 18 15 C14.8 14.6 12.8 12 13.6 9.8 Z" fill="#b4263c"/>
+          <path d="M15.2 10.2 C16.4 7.6 20.4 8 20.6 10.6 C20.8 12.6 18.2 13.6 16.4 12.3 C15.2 11.4 16.1 9.6 17.8 9.8 C18.9 9.9 19.3 10.9 18.5 11.5" stroke="#ffe5e9" stroke-width="1.25" stroke-linecap="round" fill="none"/>
         </g>
       </svg>
-      <span>ROSE<em class="slash"> / </em>SAM3</span>
+      <span>ROSE<em class="slash">-</em>SAM3</span>
     </a>
     <nav aria-label="On this page">
       <span class="nav-indicator" aria-hidden="true"></span>
@@ -496,14 +520,17 @@
     </details>
   </section>
 
-  <!-- Miniature Blooming Rose Editorial Divider -->
+  <!-- Classic Upright Red Rose Editorial Divider -->
   <div class="rose-divider" aria-hidden="true">
-    <svg viewBox="-16 -16 32 32" width="24" height="24" fill="none">
-      <path d="M-12 3 C-14 -2 -9 -6 -3 -3 C-6 1 -8 5 -12 3 Z" fill="var(--accent)"/>
-      <path d="M12 3 C14 -2 9 -6 3 -3 C6 1 8 5 12 3 Z" fill="var(--accent)"/>
-      <circle cx="0" cy="0" r="8" fill="#b93a4d"/>
-      <circle cx="0" cy="0" r="5" fill="#df6d7c"/>
-      <path d="M-2.5 -0.8 C-1.4 -3.6 3 -3.2 3.4 0 C3.6 2.5 0.4 3.6 -1.8 2.2" stroke="#fde4e8" stroke-width="1.1" stroke-linecap="round" fill="none"/>
+    <svg viewBox="0 0 36 36" width="26" height="26" fill="none">
+      <path d="M18 22 C18 26.2 17.2 30.2 16 34.2" stroke="#146c58" stroke-width="2.1" stroke-linecap="round"/>
+      <path d="M17.4 27.2 C11.8 26.8 7.8 24.2 5.4 20.2 C10.2 20.2 14.4 22.4 17.4 26.2 Z" fill="#1b826a"/>
+      <path d="M17.8 29.2 C23.2 28.6 27.6 26.2 30 22.4 C25.2 22.2 21.2 24.4 17.8 28.2 Z" fill="#146c58"/>
+      <path d="M18 4.4 C24.4 4.4 28.6 9.2 27.6 15.2 C26.6 20.2 22.6 22.4 18 22.4 C13.4 22.4 9.4 20.2 8.4 15.2 C7.4 9.2 11.6 4.4 18 4.4 Z" fill="#991f34"/>
+      <path d="M8.8 12.8 C7.8 8.6 11.4 5.8 15.6 7.4 C18.2 8.4 19.2 13.2 16.8 17.6 C14 21 9.6 17.4 8.8 12.8 Z" fill="#c7354c"/>
+      <path d="M27.2 12.8 C28.2 8.6 24.6 5.8 20.4 7.4 C17.8 8.4 16.8 13.2 19.2 17.6 C22 21 26.4 17.4 27.2 12.8 Z" fill="#d8475d"/>
+      <path d="M11.4 13.4 C13.8 10.6 22.2 10.6 24.6 13.4 C25.6 17.6 22.2 21.8 18 22 C13.8 21.8 10.4 17.6 11.4 13.4 Z" fill="#e5596d"/>
+      <path d="M15.2 10.2 C16.4 7.6 20.4 8 20.6 10.6 C20.8 12.6 18.2 13.6 16.4 12.3 C15.2 11.4 16.1 9.6 17.8 9.8" stroke="#ffe5e9" stroke-width="1.25" stroke-linecap="round" fill="none"/>
     </svg>
   </div>
 
@@ -599,12 +626,15 @@ bash scripts/run_main_table.sh</code></pre>
 
 <footer class="wrap">
   <span class="footer-brand">
-    <svg class="footer-rose" viewBox="-16 -16 32 32" width="20" height="20" fill="none" aria-hidden="true">
-      <path d="M-12 3 C-14 -2 -9 -6 -3 -3 C-6 1 -8 5 -12 3 Z" fill="var(--accent)"/>
-      <path d="M12 3 C14 -2 9 -6 3 -3 C6 1 8 5 12 3 Z" fill="var(--accent)"/>
-      <circle cx="0" cy="0" r="8" fill="#b93a4d"/>
-      <circle cx="0" cy="0" r="5" fill="#df6d7c"/>
-      <path d="M-2.5 -0.8 C-1.4 -3.6 3 -3.2 3.4 0 C3.6 2.5 0.4 3.6 -1.8 2.2" stroke="#fde4e8" stroke-width="1.1" stroke-linecap="round" fill="none"/>
+    <svg class="footer-rose" viewBox="0 0 36 36" width="24" height="24" fill="none" aria-hidden="true">
+      <path d="M18 22 C18 26.2 17.2 30.2 16 34.2" stroke="#146c58" stroke-width="2.1" stroke-linecap="round"/>
+      <path d="M17.4 27.2 C11.8 26.8 7.8 24.2 5.4 20.2 C10.2 20.2 14.4 22.4 17.4 26.2 Z" fill="#1b826a"/>
+      <path d="M17.8 29.2 C23.2 28.6 27.6 26.2 30 22.4 C25.2 22.2 21.2 24.4 17.8 28.2 Z" fill="#146c58"/>
+      <path d="M18 4.4 C24.4 4.4 28.6 9.2 27.6 15.2 C26.6 20.2 22.6 22.4 18 22.4 C13.4 22.4 9.4 20.2 8.4 15.2 C7.4 9.2 11.6 4.4 18 4.4 Z" fill="#991f34"/>
+      <path d="M8.8 12.8 C7.8 8.6 11.4 5.8 15.6 7.4 C18.2 8.4 19.2 13.2 16.8 17.6 C14 21 9.6 17.4 8.8 12.8 Z" fill="#c7354c"/>
+      <path d="M27.2 12.8 C28.2 8.6 24.6 5.8 20.4 7.4 C17.8 8.4 16.8 13.2 19.2 17.6 C22 21 26.4 17.4 27.2 12.8 Z" fill="#d8475d"/>
+      <path d="M11.4 13.4 C13.8 10.6 22.2 10.6 24.6 13.4 C25.6 17.6 22.2 21.8 18 22 C13.8 21.8 10.4 17.6 11.4 13.4 Z" fill="#e5596d"/>
+      <path d="M15.2 10.2 C16.4 7.6 20.4 8 20.6 10.6 C20.8 12.6 18.2 13.6 16.4 12.3 C15.2 11.4 16.1 9.6 17.8 9.8" stroke="#ffe5e9" stroke-width="1.25" stroke-linecap="round" fill="none"/>
     </svg>
     <strong>ROSE-SAM3</strong>
   </span>
