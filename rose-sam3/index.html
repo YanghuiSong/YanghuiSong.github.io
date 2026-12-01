@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="ROSE-SAM3: Response-Oriented Prompt Selection for Open-Vocabulary Remote Sensing Segmentation.">
 <title>ROSE-SAM3 — Research Project</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23132620'/%3E%3Cpath d='M16 5 C21 5 26 9 26 15 C26 22 20 26 16 26 C12 26 6 22 6 15 C6 9 11 5 16 5 Z' fill='%23b83b4d'/%3E%3Cpath d='M16 8 C20 8 23 11 23 15.5 C23 20 19.5 23 16 23 C12.5 23 9 20 9 15.5 C9 11 12 8 16 8 Z' fill='%23d86272'/%3E%3Cpath d='M16 11 C18.5 11 20 13 20 15.5 C20 18 18 19.8 16 19.8 C14 19.8 12 18 12 15.5 C12 13 13.5 11 16 11 Z' fill='%23f4b5be'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add("js");</script>
 <link rel="stylesheet" href="site.css">
 <script src="case-data.js" defer></script>
@@ -13,10 +14,111 @@
 <body>
 <a class="skip" href="#overview">Skip to content</a>
 
+<!-- Full-screen high-DPI canvas for real drifting 3D rose petals -->
+<canvas id="petal-canvas" class="petal-canvas" aria-hidden="true"></canvas>
+
+<!-- Opening Full-Screen Real Rose Bloom Curtain -->
+<div id="rose-intro" class="rose-intro" aria-hidden="true">
+  <div class="rose-intro-inner">
+    <svg class="bloom-rose-svg" viewBox="-160 -160 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="intro-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#d65869" stop-opacity="0.34"/>
+          <stop offset="52%" stop-color="#b44c59" stop-opacity="0.1"/>
+          <stop offset="100%" stop-color="#146c58" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="petal-deep" cx="50%" cy="80%" r="75%">
+          <stop offset="0%" stop-color="#6c1c2a"/>
+          <stop offset="55%" stop-color="#a83244"/>
+          <stop offset="100%" stop-color="#d45c6d"/>
+        </radialGradient>
+        <radialGradient id="petal-mid" cx="48%" cy="76%" r="74%">
+          <stop offset="0%" stop-color="#8b2637"/>
+          <stop offset="52%" stop-color="#c64557"/>
+          <stop offset="100%" stop-color="#eb8795"/>
+        </radialGradient>
+        <radialGradient id="petal-light" cx="50%" cy="75%" r="72%">
+          <stop offset="0%" stop-color="#ad3547"/>
+          <stop offset="55%" stop-color="#df6d7c"/>
+          <stop offset="100%" stop-color="#fad0d6"/>
+        </radialGradient>
+        <linearGradient id="sepal-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1c8069"/>
+          <stop offset="100%" stop-color="#104437"/>
+        </linearGradient>
+      </defs>
+
+      <circle cx="0" cy="0" r="148" fill="url(#intro-glow)"/>
+
+      <!-- Outer Emerald Calyx Sepals / Leaves -->
+      <g class="bloom-whorl whorl-sepals">
+        <path class="rb-petal" style="--r:18deg;--d:0ms" d="M0 0 C22 -48 26 -96 0 -132 C-26 -96 -22 -48 0 0 Z" fill="url(#sepal-grad)" opacity="0.88"/>
+        <path class="rb-petal" style="--r:90deg;--d:35ms" d="M0 0 C22 -48 26 -96 0 -132 C-26 -96 -22 -48 0 0 Z" fill="url(#sepal-grad)" opacity="0.88"/>
+        <path class="rb-petal" style="--r:162deg;--d:70ms" d="M0 0 C22 -48 26 -96 0 -132 C-26 -96 -22 -48 0 0 Z" fill="url(#sepal-grad)" opacity="0.88"/>
+        <path class="rb-petal" style="--r:234deg;--d:105ms" d="M0 0 C22 -48 26 -96 0 -132 C-26 -96 -22 -48 0 0 Z" fill="url(#sepal-grad)" opacity="0.88"/>
+        <path class="rb-petal" style="--r:306deg;--d:140ms" d="M0 0 C22 -48 26 -96 0 -132 C-26 -96 -22 -48 0 0 Z" fill="url(#sepal-grad)" opacity="0.88"/>
+      </g>
+
+      <!-- Whorl 1: Outer Lush Velvety Rose Petals (6 petals) -->
+      <g class="bloom-whorl whorl-outer">
+        <path class="rb-petal" style="--r:0deg;--d:120ms" d="M0 8 C38 -14 64 -58 46 -98 C34 -122 10 -116 0 -106 C-10 -116 -34 -122 -46 -98 C-64 -58 -38 -14 0 8 Z" fill="url(#petal-deep)" stroke="#f6c4cb" stroke-opacity="0.32" stroke-width="0.9"/>
+        <path class="rb-petal" style="--r:60deg;--d:165ms" d="M0 8 C38 -14 64 -58 46 -98 C34 -122 10 -116 0 -106 C-10 -116 -34 -122 -46 -98 C-64 -58 -38 -14 0 8 Z" fill="url(#petal-deep)" stroke="#f6c4cb" stroke-opacity="0.32" stroke-width="0.9"/>
+        <path class="rb-petal" style="--r:120deg;--d:210ms" d="M0 8 C38 -14 64 -58 46 -98 C34 -122 10 -116 0 -106 C-10 -116 -34 -122 -46 -98 C-64 -58 -38 -14 0 8 Z" fill="url(#petal-deep)" stroke="#f6c4cb" stroke-opacity="0.32" stroke-width="0.9"/>
+        <path class="rb-petal" style="--r:180deg;--d:255ms" d="M0 8 C38 -14 64 -58 46 -98 C34 -122 10 -116 0 -106 C-10 -116 -34 -122 -46 -98 C-64 -58 -38 -14 0 8 Z" fill="url(#petal-deep)" stroke="#f6c4cb" stroke-opacity="0.32" stroke-width="0.9"/>
+        <path class="rb-petal" style="--r:240deg;--d:300ms" d="M0 8 C38 -14 64 -58 46 -98 C34 -122 10 -116 0 -106 C-10 -116 -34 -122 -46 -98 C-64 -58 -38 -14 0 8 Z" fill="url(#petal-deep)" stroke="#f6c4cb" stroke-opacity="0.32" stroke-width="0.9"/>
+        <path class="rb-petal" style="--r:300deg;--d:345ms" d="M0 8 C38 -14 64 -58 46 -98 C34 -122 10 -116 0 -106 C-10 -116 -34 -122 -46 -98 C-64 -58 -38 -14 0 8 Z" fill="url(#petal-deep)" stroke="#f6c4cb" stroke-opacity="0.32" stroke-width="0.9"/>
+      </g>
+
+      <!-- Whorl 2: Middle Crimson-Blush Petals (6 petals offset) -->
+      <g class="bloom-whorl whorl-mid">
+        <path class="rb-petal" style="--r:30deg;--d:260ms" d="M0 6 C30 -12 48 -46 36 -78 C25 -96 7 -90 0 -82 C-7 -90 -25 -96 -36 -78 C-48 -46 -30 -12 0 6 Z" fill="url(#petal-mid)" stroke="#fde0e4" stroke-opacity="0.4" stroke-width="0.9"/>
+        <path class="rb-petal" style="--r:90deg;--d:305ms" d="M0 6 C30 -12 48 -46 36 -78 C25 -96 7 -90 0 -82 C-7 -90 -25 -96 -36 -78 C-48 -46 -30 -12 0 6 Z" fill="url(#petal-mid)" stroke="#fde0e4" stroke-opacity="0.4" stroke-width="0.9"/>
+        <path class="rb-petal" style="--r:150deg;--d:350ms" d="M0 6 C30 -12 48 -46 36 -78 C25 -96 7 -90 0 -82 C-7 -90 -25 -96 -36 -78 C-48 -46 -30 -12 0 6 Z" fill="url(#petal-mid)" stroke="#fde0e4" stroke-opacity="0.4" stroke-width="0.9"/>
+        <path class="rb-petal" style="--r:210deg;--d:395ms" d="M0 6 C30 -12 48 -46 36 -78 C25 -96 7 -90 0 -82 C-7 -90 -25 -96 -36 -78 C-48 -46 -30 -12 0 6 Z" fill="url(#petal-mid)" stroke="#fde0e4" stroke-opacity="0.4" stroke-width="0.9"/>
+        <path class="rb-petal" style="--r:270deg;--d:440ms" d="M0 6 C30 -12 48 -46 36 -78 C25 -96 7 -90 0 -82 C-7 -90 -25 -96 -36 -78 C-48 -46 -30 -12 0 6 Z" fill="url(#petal-mid)" stroke="#fde0e4" stroke-opacity="0.4" stroke-width="0.9"/>
+        <path class="rb-petal" style="--r:330deg;--d:485ms" d="M0 6 C30 -12 48 -46 36 -78 C25 -96 7 -90 0 -82 C-7 -90 -25 -96 -36 -78 C-48 -46 -30 -12 0 6 Z" fill="url(#petal-mid)" stroke="#fde0e4" stroke-opacity="0.4" stroke-width="0.9"/>
+      </g>
+
+      <!-- Whorl 3: Inner Soft Blush Curled Petals (5 petals) -->
+      <g class="bloom-whorl whorl-inner">
+        <path class="rb-petal" style="--r:14deg;--d:420ms" d="M0 5 C21 -8 34 -32 24 -54 C16 -66 5 -62 0 -56 C-5 -62 -16 -66 -24 -54 C-34 -32 -21 -8 0 5 Z" fill="url(#petal-light)" stroke="#fff3f5" stroke-opacity="0.52" stroke-width="0.8"/>
+        <path class="rb-petal" style="--r:86deg;--d:460ms" d="M0 5 C21 -8 34 -32 24 -54 C16 -66 5 -62 0 -56 C-5 -62 -16 -66 -24 -54 C-34 -32 -21 -8 0 5 Z" fill="url(#petal-light)" stroke="#fff3f5" stroke-opacity="0.52" stroke-width="0.8"/>
+        <path class="rb-petal" style="--r:158deg;--d:500ms" d="M0 5 C21 -8 34 -32 24 -54 C16 -66 5 -62 0 -56 C-5 -62 -16 -66 -24 -54 C-34 -32 -21 -8 0 5 Z" fill="url(#petal-light)" stroke="#fff3f5" stroke-opacity="0.52" stroke-width="0.8"/>
+        <path class="rb-petal" style="--r:230deg;--d:540ms" d="M0 5 C21 -8 34 -32 24 -54 C16 -66 5 -62 0 -56 C-5 -62 -16 -66 -24 -54 C-34 -32 -21 -8 0 5 Z" fill="url(#petal-light)" stroke="#fff3f5" stroke-opacity="0.52" stroke-width="0.8"/>
+        <path class="rb-petal" style="--r:302deg;--d:580ms" d="M0 5 C21 -8 34 -32 24 -54 C16 -66 5 -62 0 -56 C-5 -62 -16 -66 -24 -54 C-34 -32 -21 -8 0 5 Z" fill="url(#petal-light)" stroke="#fff3f5" stroke-opacity="0.52" stroke-width="0.8"/>
+      </g>
+
+      <!-- Rose Heart Spiral Bud -->
+      <g class="bloom-heart">
+        <circle cx="0" cy="0" r="20" fill="#8b2234"/>
+        <path d="M-12 -4 C-6 -16 12 -14 14 0 C15 11 2 16 -8 10 C-15 5 -12 -6 -3 -8 C4 -9 8 -3 5 3 C2 7 -4 6 -4 1" stroke="#fde2e6" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+        <circle cx="0" cy="0" r="3.5" fill="#fff2f4" fill-opacity="0.85"/>
+      </g>
+    </svg>
+    <p class="rose-intro-title">ROSE<span>–</span>SAM3</p>
+    <p class="rose-intro-sub">Response-Oriented Prompt Selection · Click anywhere to enter</p>
+  </div>
+</div>
+
 <header id="site-header">
   <div class="reading" aria-hidden="true"></div>
   <div class="bar wrap">
-    <a class="wordmark" href="#overview">ROSE<span> / </span>SAM3</a>
+    <a class="wordmark" href="#overview">
+      <!-- Real Miniature Botanical Rose Emblem -->
+      <svg class="brand-rose" viewBox="-18 -18 36 36" width="24" height="24" fill="none" aria-hidden="true">
+        <g class="brand-rose-ring">
+          <path d="M-14 4 C-16 -2 -10 -7 -4 -4 C-7 1 -9 6 -14 4 Z" fill="var(--accent)"/>
+          <path d="M14 4 C16 -2 10 -7 4 -4 C7 1 9 6 14 4 Z" fill="var(--accent)"/>
+          <path d="M0 2 C7 -2 12 -9 9 -14 C6 -17 1 -15 0 -13 C-1 -15 -6 -17 -9 -14 C-12 -9 -7 -2 0 2 Z" fill="#a83244"/>
+          <path d="M0 2 C7 -2 12 -9 9 -14 C6 -17 1 -15 0 -13 C-1 -15 -6 -17 -9 -14 C-12 -9 -7 -2 0 2 Z" fill="#b93a4d" transform="rotate(90)"/>
+          <path d="M0 2 C7 -2 12 -9 9 -14 C6 -17 1 -15 0 -13 C-1 -15 -6 -17 -9 -14 C-12 -9 -7 -2 0 2 Z" fill="#a83244" transform="rotate(180)"/>
+          <path d="M0 2 C7 -2 12 -9 9 -14 C6 -17 1 -15 0 -13 C-1 -15 -6 -17 -9 -14 C-12 -9 -7 -2 0 2 Z" fill="#b93a4d" transform="rotate(270)"/>
+          <circle cx="0" cy="0" r="6.8" fill="#d86171"/>
+          <path d="M-3.5 -1 C-2 -5 4 -4.5 4.5 0 C5 3.5 0.5 5 -2.5 3 C-4.5 1.5 -3.5 -2 -0.5 -2.5 C1.5 -2.8 2.5 -0.8 1.4 1" stroke="#fde4e8" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+        </g>
+      </svg>
+      <span>ROSE<em class="slash"> / </em>SAM3</span>
+    </a>
     <nav aria-label="On this page">
       <span class="nav-indicator" aria-hidden="true"></span>
       <a href="#showcase">Demo</a>
@@ -24,46 +126,86 @@
       <a href="#results">Results</a>
       <a href="#reproduce">Reproduce</a>
     </nav>
-    <a class="link code" href="https://github.com/YanghuiSong/ROSE-SAM3">GitHub</a>
+    <div class="header-actions">
+      <button type="button" id="bloom-replay" class="bloom-btn" title="Trigger full-screen ROSE bloom and flying petals" aria-label="Replay Rose bloom animation">
+        <span class="bloom-icon" aria-hidden="true">❀</span>
+        <span>Bloom</span>
+      </button>
+      <a class="link code" href="https://github.com/YanghuiSong/ROSE-SAM3">GitHub</a>
+    </div>
   </div>
 </header>
 
 <main>
   <section id="overview" class="intro">
-    <!-- Subtle remote-sensing topographic contours & orbital coordinate motif -->
+    <!-- Topographic Contours + Real Painterly Botanical Rose Plate Watermark -->
     <div class="topo-backdrop" aria-hidden="true">
       <svg class="topo-svg" viewBox="0 0 960 620" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMaxYMin slice">
         <defs>
-          <radialGradient id="topo-fade" cx="76%" cy="22%" r="64%">
-            <stop offset="0%" stop-color="#146c58" stop-opacity="0.16"/>
-            <stop offset="55%" stop-color="#146c58" stop-opacity="0.06"/>
+          <radialGradient id="topo-fade" cx="76%" cy="26%" r="64%">
+            <stop offset="0%" stop-color="#c64557" stop-opacity="0.14"/>
+            <stop offset="46%" stop-color="#146c58" stop-opacity="0.09"/>
             <stop offset="100%" stop-color="#146c58" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="hero-rose-outer" cx="50%" cy="76%" r="72%">
+            <stop offset="0%" stop-color="#8b2637" stop-opacity="0.22"/>
+            <stop offset="65%" stop-color="#c64557" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#e9919d" stop-opacity="0.08"/>
+          </radialGradient>
+          <radialGradient id="hero-rose-inner" cx="50%" cy="76%" r="72%">
+            <stop offset="0%" stop-color="#a83244" stop-opacity="0.28"/>
+            <stop offset="65%" stop-color="#df6d7c" stop-opacity="0.2"/>
+            <stop offset="100%" stop-color="#f8c8cf" stop-opacity="0.1"/>
           </radialGradient>
         </defs>
         <rect width="960" height="620" fill="url(#topo-fade)"/>
         <g class="topo-contours" stroke="#146c58" stroke-linecap="round">
-          <path class="contour c1" d="M510 -30 C590 70, 680 120, 810 110 C900 103, 955 155, 990 210" stroke-width="1.1" stroke-opacity="0.18"/>
-          <path class="contour c2" d="M440 -20 C540 120, 650 185, 820 175 C915 168, 965 235, 1000 300" stroke-width="1.1" stroke-opacity="0.15"/>
-          <path class="contour c3" d="M370 -10 C490 175, 625 255, 825 245 C925 240, 975 315, 1010 385" stroke-width="1" stroke-opacity="0.12"/>
-          <path class="contour c4" d="M300 0 C445 235, 600 330, 835 320 C930 315, 980 390, 1015 470" stroke-width="0.95" stroke-opacity="0.09"/>
-          <path class="contour c5" d="M585 -25 C645 45, 725 68, 825 58 C895 50, 945 85, 980 130" stroke-width="1" stroke-opacity="0.2" stroke-dasharray="4 6"/>
+          <path class="contour c1" d="M510 -30 C590 70, 680 120, 810 110 C900 103, 955 155, 990 210" stroke-width="1.1" stroke-opacity="0.16"/>
+          <path class="contour c2" d="M440 -20 C540 120, 650 185, 820 175 C915 168, 965 235, 1000 300" stroke-width="1.1" stroke-opacity="0.13"/>
+          <path class="contour c3" d="M370 -10 C490 175, 625 255, 825 245 C925 240, 975 315, 1010 385" stroke-width="1" stroke-opacity="0.1"/>
+          <path class="contour c4" d="M300 0 C445 235, 600 330, 835 320 C930 315, 980 390, 1015 470" stroke-width="0.95" stroke-opacity="0.08"/>
+          <path class="contour c5" d="M585 -25 C645 45, 725 68, 825 58 C895 50, 945 85, 980 130" stroke-width="1" stroke-opacity="0.18" stroke-dasharray="4 6"/>
         </g>
-        <!-- Subtle geospatial reticle & orbital telemetry dots -->
-        <g class="topo-reticle" stroke="#146c58" stroke-opacity="0.22">
-          <circle cx="755" cy="148" r="46" stroke-width="0.9" stroke-dasharray="3 5"/>
-          <circle cx="755" cy="148" r="82" stroke-width="0.7" stroke-opacity="0.13"/>
-          <line x1="755" y1="88" x2="755" y2="108" stroke-width="0.9"/>
-          <line x1="755" y1="188" x2="755" y2="208" stroke-width="0.9"/>
-          <line x1="695" y1="148" x2="715" y2="148" stroke-width="0.9"/>
-          <line x1="795" y1="148" x2="815" y2="148" stroke-width="0.9"/>
-          <circle class="reticle-pulse" cx="755" cy="148" r="3.5" fill="#146c58" fill-opacity="0.55" stroke="none"/>
+
+        <!-- Real Layered Botanical Rose with Emerald Leaves & Geospatial Degree Ring -->
+        <g transform="translate(756, 194)">
+          <circle cx="0" cy="0" r="142" stroke="#146c58" stroke-opacity="0.13" stroke-width="0.9" stroke-dasharray="2 6"/>
+          <g class="topo-reticle">
+            <!-- Emerald Rose Leaves -->
+            <g fill="#146c58" fill-opacity="0.11" stroke="#146c58" stroke-opacity="0.28" stroke-width="1">
+              <path d="M0 0 C32 -44 38 -102 0 -138 C-38 -102 -32 -44 0 0 Z" transform="rotate(24)"/>
+              <path d="M0 0 C32 -44 38 -102 0 -138 C-38 -102 -32 -44 0 0 Z" transform="rotate(144)"/>
+              <path d="M0 0 C32 -44 38 -102 0 -138 C-38 -102 -32 -44 0 0 Z" transform="rotate(264)"/>
+            </g>
+            <!-- Outer Real Rose Petals -->
+            <g class="hero-petals-outer" fill="url(#hero-rose-outer)" stroke="#b44c59" stroke-opacity="0.28" stroke-width="1">
+              <path d="M0 8 C40 -14 66 -58 48 -98 C35 -122 10 -116 0 -106 C-10 -116 -35 -122 -48 -98 C-66 -58 -40 -14 0 8 Z"/>
+              <path d="M0 8 C40 -14 66 -58 48 -98 C35 -122 10 -116 0 -106 C-10 -116 -35 -122 -48 -98 C-66 -58 -40 -14 0 8 Z" transform="rotate(60)"/>
+              <path d="M0 8 C40 -14 66 -58 48 -98 C35 -122 10 -116 0 -106 C-10 -116 -35 -122 -48 -98 C-66 -58 -40 -14 0 8 Z" transform="rotate(120)"/>
+              <path d="M0 8 C40 -14 66 -58 48 -98 C35 -122 10 -116 0 -106 C-10 -116 -35 -122 -48 -98 C-66 -58 -40 -14 0 8 Z" transform="rotate(180)"/>
+              <path d="M0 8 C40 -14 66 -58 48 -98 C35 -122 10 -116 0 -106 C-10 -116 -35 -122 -48 -98 C-66 -58 -40 -14 0 8 Z" transform="rotate(240)"/>
+              <path d="M0 8 C40 -14 66 -58 48 -98 C35 -122 10 -116 0 -106 C-10 -116 -35 -122 -48 -98 C-66 -58 -40 -14 0 8 Z" transform="rotate(300)"/>
+            </g>
+            <!-- Inner Curled Rose Petals -->
+            <g class="hero-petals-inner" fill="url(#hero-rose-inner)" stroke="#b44c59" stroke-opacity="0.34" stroke-width="0.95">
+              <path d="M0 5 C26 -10 42 -38 30 -66 C20 -82 6 -76 0 -69 C-6 -76 -20 -82 -30 -66 C-42 -38 -26 -10 0 5 Z" transform="rotate(30)"/>
+              <path d="M0 5 C26 -10 42 -38 30 -66 C20 -82 6 -76 0 -69 C-6 -76 -20 -82 -30 -66 C-42 -38 -26 -10 0 5 Z" transform="rotate(102)"/>
+              <path d="M0 5 C26 -10 42 -38 30 -66 C20 -82 6 -76 0 -69 C-6 -76 -20 -82 -30 -66 C-42 -38 -26 -10 0 5 Z" transform="rotate(174)"/>
+              <path d="M0 5 C26 -10 42 -38 30 -66 C20 -82 6 -76 0 -69 C-6 -76 -20 -82 -30 -66 C-42 -38 -26 -10 0 5 Z" transform="rotate(246)"/>
+              <path d="M0 5 C26 -10 42 -38 30 -66 C20 -82 6 -76 0 -69 C-6 -76 -20 -82 -30 -66 C-42 -38 -26 -10 0 5 Z" transform="rotate(318)"/>
+            </g>
+          </g>
+          <!-- Rose Spiral Core -->
+          <circle cx="0" cy="0" r="19" fill="#b44c59" fill-opacity="0.16"/>
+          <path d="M-11 -3 C-5 -15 11 -13 13 0 C14 10 2 15 -7 9 C-14 4 -11 -5 -3 -7 C4 -8 7 -3 4 2" stroke="#b44c59" stroke-opacity="0.52" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+          <circle class="reticle-pulse" cx="0" cy="0" r="3.5" fill="#b44c59" fill-opacity="0.65"/>
         </g>
       </svg>
     </div>
 
     <div class="wrap intro-inner">
       <p class="kicker hero-stagger" style="--stagger:0"><span class="live-dot" aria-hidden="true"></span>Remote sensing · Open-vocabulary segmentation</p>
-      <h1 class="hero-stagger" style="--stagger:1">ROSE<span class="dash">–</span>SAM3</h1>
+      <h1 class="hero-stagger" style="--stagger:1"><span class="rose-word">ROSE</span><span class="dash" aria-hidden="true">–</span>SAM3</h1>
       <p class="subtitle hero-stagger" style="--stagger:2">Response-Oriented Prompt Selection for<br class="desktop"> Open-Vocabulary Remote Sensing Segmentation</p>
       <p class="authors hero-stagger" style="--stagger:3">Yanghui Song, Chengfu Yang, Yongpeng Wen, Zhanxuan Hu, Wei Lu, Qi Ming, Nanqing Liu, and Heng-Chao Li</p>
       <div class="intro-links hero-stagger" style="--stagger:4">
@@ -83,7 +225,7 @@
           <small>RS-OVSS-C mIoU · eight datasets</small>
         </div>
         <div class="kpi-card">
-          <strong><span class="kpi-num" data-count-to="0" data-decimals="0">0</span><span class="kpi-pill">Frozen SAM 3</span></strong>
+          <strong><span class="kpi-num" data-count-to="0" data-decimals="0">0</span><span class="kpi-pill rose-pill">Frozen SAM 3</span></strong>
           <div class="kpi-bar frozen" aria-hidden="true"><span></span></div>
           <small>Model weight updates</small>
         </div>
@@ -111,25 +253,24 @@
             <img data-scene-layer="selected" data-active src="assets/vaihingen-selected.webp" alt="Full ROSE-SAM3 segmentation using the compiled PromptBank and SICH">
             <img data-scene-layer="reference" src="assets/vaihingen-reference.webp" alt="Full ground-truth segmentation">
 
-            <!-- Optical scan sweep beam triggered on layer transitions -->
             <div class="scan-beam" id="scan-beam" aria-hidden="true"></div>
 
-            <!-- Interactive Split-Wipe Curtain (Native + SICH vs ROSE-SAM3) -->
             <div class="split-overlay" id="split-overlay" aria-hidden="false">
               <span class="split-tag left" id="split-tag-left">Native + SICH</span>
-              <span class="split-tag right" id="split-tag-right">ROSE-SAM3</span>
+              <span class="split-tag right" id="split-tag-right"><span class="tag-rose-dot" aria-hidden="true"></span><span class="tag-text">ROSE-SAM3</span></span>
               <div class="split-divider" id="split-divider" role="slider" tabindex="0"
                    aria-label="Compare Native + SICH and ROSE-SAM3 segmentation"
                    aria-valuemin="5" aria-valuemax="95" aria-valuenow="52">
                 <span class="split-handle" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <path d="M5.5 4L2.5 8L5.5 12M10.5 4L13.5 8L10.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M5.2 6L2.2 10L5.2 14M14.8 6L17.8 10L14.8 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="10" cy="10" r="3.8" fill="var(--rose)"/>
+                    <path d="M8.3 9.5 C9 7.5 11.7 7.8 12 10 C12.1 11.6 10.2 12.4 8.9 11.4" stroke="#fff2f4" stroke-width="0.95" stroke-linecap="round"/>
                   </svg>
                 </span>
               </div>
             </div>
 
-            <!-- Live playback sequence progress bar -->
             <div class="play-progress" aria-hidden="true"><span id="play-progress-fill"></span></div>
           </div>
 
@@ -184,21 +325,151 @@
       </div>
     </div>
 
-    <!-- Animated 3-stage pipeline summary ribbon -->
+    <!-- SIGNATURE COMPONENT: Interactive Blooming Botanical ROSE Response Selector -->
+    <div class="rose-rosette-card reveal" id="rose-rosette" data-state="selected">
+      <div class="rosette-visual">
+        <svg class="rosette-svg" viewBox="0 0 340 340" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive blooming botanical rose visualizing ROSE-SAM3 prompt selection across four criteria">
+          <defs>
+            <radialGradient id="rosette-aura" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#c64557" stop-opacity="0.22"/>
+              <stop offset="56%" stop-color="#146c58" stop-opacity="0.06"/>
+              <stop offset="100%" stop-color="#146c58" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="petal-rose-grad" cx="50%" cy="82%" r="78%">
+              <stop offset="0%" stop-color="#7c1f2e"/>
+              <stop offset="52%" stop-color="#c44254"/>
+              <stop offset="100%" stop-color="#f09aa6"/>
+            </radialGradient>
+            <radialGradient id="petal-blush-grad" cx="50%" cy="80%" r="76%">
+              <stop offset="0%" stop-color="#9e2f40" stop-opacity="0.9"/>
+              <stop offset="60%" stop-color="#de6d7d" stop-opacity="0.86"/>
+              <stop offset="100%" stop-color="#fad4da" stop-opacity="0.9"/>
+            </radialGradient>
+            <linearGradient id="leaf-emerald-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#22967b" stop-opacity="0.85"/>
+              <stop offset="100%" stop-color="#125545" stop-opacity="0.45"/>
+            </linearGradient>
+          </defs>
+
+          <g transform="translate(170, 170)">
+            <circle cx="0" cy="0" r="126" fill="url(#rosette-aura)"/>
+            <circle cx="0" cy="0" r="118" stroke="#ccd6cf" stroke-width="1" stroke-dasharray="2 5"/>
+            <circle cx="0" cy="0" r="88" stroke="#ccd6cf" stroke-width="1"/>
+            <circle cx="0" cy="0" r="56" stroke="#ccd6cf" stroke-width="1" stroke-dasharray="3 3"/>
+
+            <!-- Cardinal Criterion Axes -->
+            <line id="axis-fidelity" class="rosette-axis" x1="0" y1="-124" x2="0" y2="0" stroke="#146c58" stroke-width="1.3" stroke-opacity="0.35"/>
+            <line id="axis-matchability" class="rosette-axis" x1="0" y1="0" x2="124" y2="0" stroke="#146c58" stroke-width="1.3" stroke-opacity="0.35"/>
+            <line id="axis-protection" class="rosette-axis" x1="0" y1="0" x2="0" y2="124" stroke="#146c58" stroke-width="1.3" stroke-opacity="0.35"/>
+            <line id="axis-robustness" class="rosette-axis" x1="-124" y1="0" x2="0" y2="0" stroke="#146c58" stroke-width="1.3" stroke-opacity="0.35"/>
+
+            <!-- Pruned / Conflicting Candidate Petals (visible in Native/Unfiltered, retract on bloom) -->
+            <g class="petals-noisy">
+              <path class="petal noisy" style="--rot:26deg" d="M0 0 C14 -26 18 -68 0 -98 C-18 -68 -14 -26 0 0 Z"/>
+              <path class="petal noisy" style="--rot:116deg" d="M0 0 C13 -24 16 -64 0 -92 C-16 -64 -13 -24 0 0 Z"/>
+              <path class="petal noisy" style="--rot:204deg" d="M0 0 C14 -22 17 -60 0 -86 C-17 -60 -14 -22 0 0 Z"/>
+              <path class="petal noisy" style="--rot:296deg" d="M0 0 C13 -26 16 -66 0 -95 C-16 -66 -13 -26 0 0 Z"/>
+            </g>
+
+            <!-- Emerald Botanical Rose Leaves (Intercardinal 45°) -->
+            <g class="petals-leaves">
+              <path class="petal leaf" style="--rot:45deg" d="M0 0 C20 -26 24 -64 0 -96 C-24 -64 -20 -26 0 0 Z"/>
+              <path class="petal leaf" style="--rot:135deg" d="M0 0 C20 -26 24 -64 0 -96 C-24 -64 -20 -26 0 0 Z"/>
+              <path class="petal leaf" style="--rot:225deg" d="M0 0 C20 -26 24 -64 0 -96 C-24 -64 -20 -26 0 0 Z"/>
+              <path class="petal leaf" style="--rot:315deg" d="M0 0 C20 -26 24 -64 0 -96 C-24 -64 -20 -26 0 0 Z"/>
+            </g>
+
+            <!-- Outer Real Heart-Notched Rose Petals (Cardinal N/E/S/W — Clickable Criteria) -->
+            <g class="petals-primary">
+              <path class="petal primary" data-criterion="fidelity" style="--rot:0deg" d="M0 6 C34 -14 54 -56 38 -94 C28 -116 8 -110 0 -100 C-8 -110 -28 -116 -38 -94 C-54 -56 -34 -14 0 6 Z"/>
+              <path class="petal primary" data-criterion="matchability" style="--rot:90deg" d="M0 6 C34 -14 54 -56 38 -94 C28 -116 8 -110 0 -100 C-8 -110 -28 -116 -38 -94 C-54 -56 -34 -14 0 6 Z"/>
+              <path class="petal primary" data-criterion="protection" style="--rot:180deg" d="M0 6 C34 -14 54 -56 38 -94 C28 -116 8 -110 0 -100 C-8 -110 -28 -116 -38 -94 C-54 -56 -34 -14 0 6 Z"/>
+              <path class="petal primary" data-criterion="robustness" style="--rot:270deg" d="M0 6 C34 -14 54 -56 38 -94 C28 -116 8 -110 0 -100 C-8 -110 -28 -116 -38 -94 C-54 -56 -34 -14 0 6 Z"/>
+            </g>
+
+            <!-- Inner Blush Rose Petals (45° Layering for Real 3D Rose Depth) -->
+            <g class="petals-support">
+              <path class="petal support" style="--rot:45deg" d="M0 4 C24 -10 38 -38 26 -64 C18 -78 5 -74 0 -67 C-5 -74 -18 -78 -26 -64 C-38 -38 -24 -10 0 4 Z"/>
+              <path class="petal support" style="--rot:135deg" d="M0 4 C24 -10 38 -38 26 -64 C18 -78 5 -74 0 -67 C-5 -74 -18 -78 -26 -64 C-38 -38 -24 -10 0 4 Z"/>
+              <path class="petal support" style="--rot:225deg" d="M0 4 C24 -10 38 -38 26 -64 C18 -78 5 -74 0 -67 C-5 -74 -18 -78 -26 -64 C-38 -38 -24 -10 0 4 Z"/>
+              <path class="petal support" style="--rot:315deg" d="M0 4 C24 -10 38 -38 26 -64 C18 -78 5 -74 0 -67 C-5 -74 -18 -78 -26 -64 C-38 -38 -24 -10 0 4 Z"/>
+            </g>
+
+            <!-- Soft Radar Sweep Wedge -->
+            <path class="rosette-sweep" d="M0 0 L0 -116 A116 116 0 0 1 56 -101 Z" fill="#146c58" fill-opacity="0.08"/>
+
+            <!-- Central Frozen SAM 3 Rose Heart -->
+            <circle cx="0" cy="0" r="21" fill="#132620" stroke="#f8f8f4" stroke-width="2.5"/>
+            <circle cx="0" cy="0" r="16.5" stroke="#f09aa6" stroke-opacity="0.72" stroke-width="1" stroke-dasharray="2 2"/>
+            <text x="0" y="3.5" text-anchor="middle" fill="#edf7ee" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">SAM3</text>
+
+            <!-- Cardinal Labels (Clickable) -->
+            <g font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" letter-spacing="0.06em">
+              <text x="0" y="-134" text-anchor="middle" class="rosette-label" data-criterion="fidelity">N · FIDELITY</text>
+              <text x="134" y="4" text-anchor="start" class="rosette-label" data-criterion="matchability">E · DOMAIN</text>
+              <text x="0" y="146" text-anchor="middle" class="rosette-label" data-criterion="protection">S · PROTECT</text>
+              <text x="-134" y="4" text-anchor="end" class="rosette-label" data-criterion="robustness">W · FOLDS</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="rosette-panel">
+        <div class="rosette-head">
+          <div>
+            <p class="kicker rose-kicker">ROSE Signature · Living Prompt Bloom</p>
+            <h3>How a PromptBank blooms from frozen responses</h3>
+          </div>
+          <div class="rosette-toggle" role="group" aria-label="Prompt selection state">
+            <button type="button" data-rosette-mode="native" aria-pressed="false">Native / Unfiltered</button>
+            <button type="button" data-rosette-mode="selected" aria-pressed="true">ROSE PromptBank</button>
+          </div>
+        </div>
+
+        <p class="rosette-summary" id="rosette-summary">
+          Conflicting candidate prompts retract while high-response remote-sensing descriptors bloom into a full, balanced PromptBank across all four DAG criteria—with zero model weight updates.
+        </p>
+
+        <div class="criteria-grid" role="group" aria-label="Four ROSE selection criteria">
+          <button type="button" class="criterion-pill" data-criterion-btn="fidelity" aria-pressed="true">
+            <span class="crit-compass">N</span>
+            <span><strong>Response fidelity</strong><small>Sharp frozen SAM 3 activation</small></span>
+          </button>
+          <button type="button" class="criterion-pill" data-criterion-btn="matchability" aria-pressed="false">
+            <span class="crit-compass">E</span>
+            <span><strong>Domain matchability</strong><small>Aligned to overhead RS scenes</small></span>
+          </button>
+          <button type="button" class="criterion-pill" data-criterion-btn="protection" aria-pressed="false">
+            <span class="crit-compass">S</span>
+            <span><strong>Competition protection</strong><small>Prevents inter-class mask theft</small></span>
+          </button>
+          <button type="button" class="criterion-pill" data-criterion-btn="robustness" aria-pressed="false">
+            <span class="crit-compass">W</span>
+            <span><strong>Partition robustness</strong><small>4/5 agreement across unlabeled folds</small></span>
+          </button>
+        </div>
+
+        <div class="rosette-footnote" id="rosette-criterion-note" aria-live="polite">
+          <strong>N · Response fidelity:</strong> Retains candidate prompts whose frozen SAM 3 semantic and instance masks stay coherent and confident against the native class anchor.
+        </div>
+      </div>
+    </div>
+
+    <!-- 3-Stage Process Strip -->
     <div class="pipeline-strip reveal" aria-label="ROSE-SAM3 three-stage workflow">
-      <article class="pipe-step" style="--step-delay:0ms">
+      <article class="pipe-step">
         <div class="pipe-num">01<span>Offline probing</span></div>
         <h3>Frozen SAM 3 Responses</h3>
         <p>Evaluate candidate vocabulary prompts against native anchors across unlabeled target-domain folds with zero weight updates.</p>
       </article>
       <div class="pipe-connector" aria-hidden="true"><span class="signal-pulse"></span></div>
-      <article class="pipe-step" style="--step-delay:110ms">
+      <article class="pipe-step">
         <div class="pipe-num">02<span>DAG selection</span></div>
         <h3>Response-Guided PromptBank</h3>
         <p>Filter prompts by response fidelity, domain matchability, competition protection, and cross-partition agreement.</p>
       </article>
       <div class="pipe-connector" aria-hidden="true"><span class="signal-pulse delay"></span></div>
-      <article class="pipe-step" style="--step-delay:220ms">
+      <article class="pipe-step">
         <div class="pipe-num">03<span>Online SICH</span></div>
         <h3>Semantic–Instance Fusion</h3>
         <p>Lock the compiled PromptBank and combine frozen semantic and instance responses for crisp pixel-level segmentation.</p>
@@ -224,6 +495,17 @@
       </div>
     </details>
   </section>
+
+  <!-- Miniature Blooming Rose Editorial Divider -->
+  <div class="rose-divider" aria-hidden="true">
+    <svg viewBox="-16 -16 32 32" width="24" height="24" fill="none">
+      <path d="M-12 3 C-14 -2 -9 -6 -3 -3 C-6 1 -8 5 -12 3 Z" fill="var(--accent)"/>
+      <path d="M12 3 C14 -2 9 -6 3 -3 C6 1 8 5 12 3 Z" fill="var(--accent)"/>
+      <circle cx="0" cy="0" r="8" fill="#b93a4d"/>
+      <circle cx="0" cy="0" r="5" fill="#df6d7c"/>
+      <path d="M-2.5 -0.8 C-1.4 -3.6 3 -3.2 3.4 0 C3.6 2.5 0.4 3.6 -1.8 2.2" stroke="#fde4e8" stroke-width="1.1" stroke-linecap="round" fill="none"/>
+    </svg>
+  </div>
 
   <section class="evidence" id="results">
     <div class="wrap chapter">
@@ -316,7 +598,16 @@ bash scripts/run_main_table.sh</code></pre>
 </main>
 
 <footer class="wrap">
-  <strong>ROSE-SAM3</strong>
+  <span class="footer-brand">
+    <svg class="footer-rose" viewBox="-16 -16 32 32" width="20" height="20" fill="none" aria-hidden="true">
+      <path d="M-12 3 C-14 -2 -9 -6 -3 -3 C-6 1 -8 5 -12 3 Z" fill="var(--accent)"/>
+      <path d="M12 3 C14 -2 9 -6 3 -3 C6 1 8 5 12 3 Z" fill="var(--accent)"/>
+      <circle cx="0" cy="0" r="8" fill="#b93a4d"/>
+      <circle cx="0" cy="0" r="5" fill="#df6d7c"/>
+      <path d="M-2.5 -0.8 C-1.4 -3.6 3 -3.2 3.4 0 C3.6 2.5 0.4 3.6 -1.8 2.2" stroke="#fde4e8" stroke-width="1.1" stroke-linecap="round" fill="none"/>
+    </svg>
+    <strong>ROSE-SAM3</strong>
+  </span>
   <span>Built on <a href="https://github.com/facebookresearch/sam3">SAM 3</a> and the <a href="https://github.com/likyoo/SegEarth-OV">SegEarth-OV</a> evaluation ecosystem.</span>
 </footer>
 

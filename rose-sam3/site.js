@@ -2,7 +2,279 @@
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   /* =========================================================
-     1. Sticky Header Elevation, Reading Bar & Sliding Nav Ink
+     0. Full-Screen Real Rose Bloom Intro & 3D Petal Physics Engine
+     ========================================================= */
+  const petalCanvas = document.querySelector("#petal-canvas");
+  const roseIntro = document.querySelector("#rose-intro");
+  const bloomReplayBtn = document.querySelector("#bloom-replay");
+
+  const petalPalettes = [
+    { tip: "#f5b8c2", mid: "#c84658", base: "#7e1f2f" },
+    { tip: "#f09aa7", mid: "#b93649", base: "#6f1a29" },
+    { tip: "#fbd3d9", mid: "#df6c7c", base: "#a32e41" },
+    { tip: "#e88291", mid: "#ae2f43", base: "#641624" },
+    { tip: "#f8c4cc", mid: "#d15364", base: "#8e2537" }
+  ];
+
+  let ctx = null;
+  let canvasW = 0;
+  let canvasH = 0;
+  let dpr = 1;
+  let petals = [];
+  let petalRaf = 0;
+  let lastTs = 0;
+
+  function resizePetalCanvas() {
+    if (!petalCanvas) return;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvasW = window.innerWidth;
+    canvasH = window.innerHeight;
+    petalCanvas.width = Math.round(canvasW * dpr);
+    petalCanvas.height = Math.round(canvasH * dpr);
+    ctx = petalCanvas.getContext("2d");
+    if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function createPetal({ x, y, vx, vy, size, life, delay = 0 }) {
+    const palette = petalPalettes[Math.floor(Math.random() * petalPalettes.length)];
+    return {
+      x,
+      y,
+      vx,
+      vy,
+      size,
+      palette,
+      rot: Math.random() * Math.PI * 2,
+      vRot: (Math.random() - 0.5) * 2.2,
+      pitch: Math.random() * Math.PI * 2,
+      vPitch: (Math.random() * 1.9 + 0.9) * (Math.random() < 0.5 ? 1 : -1),
+      swayPhase: Math.random() * Math.PI * 2,
+      swayFreq: 1.4 + Math.random() * 1.8,
+      swayAmp: 22 + Math.random() * 44,
+      age: -delay,
+      life,
+      curl: 0.78 + Math.random() * 0.34
+    };
+  }
+
+  function drawRealPetal(c, p, alpha) {
+    const flip = Math.cos(p.pitch);
+    const scaleY = 0.28 + Math.abs(flip) * 0.72;
+    const s = p.size;
+
+    c.save();
+    c.translate(p.x, p.y);
+    c.rotate(p.rot);
+    c.scale(1, scaleY);
+    c.globalAlpha = alpha;
+
+    // Soft velvety shadow
+    c.shadowColor = "rgba(92, 22, 35, 0.16)";
+    c.shadowBlur = 6;
+    c.shadowOffsetY = 3;
+
+    // Heart-notched real rose petal Bezier silhouette
+    const grad = c.createRadialGradient(0, s * 0.38, s * 0.08, 0, -s * 0.25, s * 1.35);
+    grad.addColorStop(0, p.palette.base);
+    grad.addColorStop(0.54, p.palette.mid);
+    grad.addColorStop(1, p.palette.tip);
+
+    c.beginPath();
+    c.moveTo(0, s * 0.65);
+    c.bezierCurveTo(s * 0.76 * p.curl, s * 0.22, s * 0.95 * p.curl, -s * 0.45, s * 0.42, -s * 0.85);
+    c.bezierCurveTo(s * 0.18, -s * 1.02, s * 0.05, -s * 0.86, 0, -s * 0.74);
+    c.bezierCurveTo(-s * 0.05, -s * 0.86, -s * 0.18, -s * 1.02, -s * 0.42, -s * 0.85);
+    c.bezierCurveTo(-s * 0.95 * p.curl, -s * 0.45, -s * 0.76 * p.curl, s * 0.22, 0, s * 0.65);
+    c.closePath();
+    c.fillStyle = grad;
+    c.fill();
+
+    // Delicate inner vein sheen
+    c.shadowBlur = 0;
+    c.shadowOffsetY = 0;
+    c.beginPath();
+    c.moveTo(0, s * 0.5);
+    c.quadraticCurveTo(s * 0.06, -s * 0.1, 0, -s * 0.62);
+    c.strokeStyle = "rgba(255, 240, 243, 0.28)";
+    c.lineWidth = Math.max(0.6, s * 0.055);
+    c.stroke();
+
+    c.restore();
+  }
+
+  function stepPetals(ts) {
+    if (!ctx) {
+      petalRaf = 0;
+      return;
+    }
+    const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
+    lastTs = ts;
+
+    ctx.clearRect(0, 0, canvasW, canvasH);
+    const alive = [];
+
+    for (let i = 0; i < petals.length; i++) {
+      const p = petals[i];
+      p.age += dt;
+      if (p.age < 0) {
+        alive.push(p);
+        continue;
+      }
+      if (p.age >= p.life || p.y > canvasH + 90 || p.x < -120 || p.x > canvasW + 120) {
+        continue;
+      }
+
+      // Aerodynamic drag + gentle gravity + cross-breeze flutter
+      p.vx *= Math.pow(0.42, dt);
+      p.vy += 46 * dt;
+      if (p.vy > 105) p.vy = 105;
+
+      const sway = Math.sin(p.age * p.swayFreq + p.swayPhase) * p.swayAmp;
+      p.x += (p.vx + sway + 14) * dt;
+      p.y += p.vy * dt;
+      p.rot += p.vRot * dt;
+      p.pitch += p.vPitch * dt;
+
+      const fadeIn = Math.min(1, p.age / 0.28);
+      const fadeOut = Math.min(1, Math.max(0, (p.life - p.age) / 1.15));
+      const alpha = fadeIn * fadeOut * 0.92;
+      if (alpha > 0.01) drawRealPetal(ctx, p, alpha);
+      alive.push(p);
+    }
+
+    petals = alive;
+    if (petals.length > 0) {
+      petalRaf = requestAnimationFrame(stepPetals);
+    } else {
+      ctx.clearRect(0, 0, canvasW, canvasH);
+      petalRaf = 0;
+      lastTs = 0;
+    }
+  }
+
+  function ensurePetalLoop() {
+    if (motion.matches || !petalCanvas) return;
+    if (!ctx) resizePetalCanvas();
+    if (!petalRaf) {
+      lastTs = 0;
+      petalRaf = requestAnimationFrame(stepPetals);
+    }
+  }
+
+  function launchFullScreenPetalStorm(originX = window.innerWidth * 0.5, originY = window.innerHeight * 0.48) {
+    if (motion.matches || !petalCanvas) return;
+    if (!ctx) resizePetalCanvas();
+
+    // 1) Radial burst right from the blooming rose center (44 petals)
+    for (let i = 0; i < 44; i++) {
+      const angle = (i / 44) * Math.PI * 2 + (Math.random() - 0.5) * 0.35;
+      const speed = 150 + Math.random() * 340;
+      petals.push(createPetal({
+        x: originX + (Math.random() - 0.5) * 46,
+        y: originY + (Math.random() - 0.5) * 46,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 95,
+        size: 11 + Math.random() * 13,
+        life: 4.4 + Math.random() * 2.4,
+        delay: Math.random() * 0.25
+      }));
+    }
+
+    // 2) Full-screen floating canopy drift across the entire viewport (34 petals)
+    for (let i = 0; i < 34; i++) {
+      petals.push(createPetal({
+        x: Math.random() * canvasW,
+        y: -25 - Math.random() * 140,
+        vx: (Math.random() - 0.35) * 70,
+        vy: 38 + Math.random() * 58,
+        size: 9 + Math.random() * 13,
+        life: 5.5 + Math.random() * 3.0,
+        delay: 0.15 + Math.random() * 1.4
+      }));
+    }
+
+    ensurePetalLoop();
+  }
+
+  function launchLocalPetalBurst(x, y, count = 16) {
+    if (motion.matches || !petalCanvas) return;
+    if (!ctx) resizePetalCanvas();
+    for (let i = 0; i < count; i++) {
+      const angle = -Math.PI * 0.92 + Math.random() * Math.PI * 0.84;
+      const speed = 90 + Math.random() * 190;
+      petals.push(createPetal({
+        x: x + (Math.random() - 0.5) * 32,
+        y: y + (Math.random() - 0.5) * 24,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 40,
+        size: 8 + Math.random() * 9,
+        life: 3.2 + Math.random() * 1.6,
+        delay: Math.random() * 0.18
+      }));
+    }
+    ensurePetalLoop();
+  }
+
+  let introTimers = [];
+  let introOpen = false;
+
+  function clearIntroTimers() {
+    introTimers.forEach(id => clearTimeout(id));
+    introTimers = [];
+  }
+
+  function releaseRoseIntro(burst = true) {
+    if (!roseIntro || !introOpen) return;
+    introOpen = false;
+    clearIntroTimers();
+    if (burst) launchFullScreenPetalStorm();
+    roseIntro.classList.add("is-releasing");
+    introTimers.push(setTimeout(() => {
+      roseIntro.classList.remove("is-active", "is-blooming", "is-releasing");
+    }, 780));
+  }
+
+  function playRoseIntro() {
+    if (!roseIntro || motion.matches) return;
+    clearIntroTimers();
+    introOpen = true;
+    roseIntro.classList.remove("is-releasing", "is-blooming");
+    roseIntro.classList.add("is-active");
+    void roseIntro.offsetWidth;
+    roseIntro.classList.add("is-blooming");
+
+    // Peak bloom -> burst petals across the entire screen, then gracefully reveal page
+    introTimers.push(setTimeout(() => {
+      if (introOpen) launchFullScreenPetalStorm();
+    }, 1050));
+    introTimers.push(setTimeout(() => {
+      releaseRoseIntro(false);
+    }, 1520));
+  }
+
+  if (petalCanvas && !motion.matches) {
+    resizePetalCanvas();
+    window.addEventListener("resize", resizePetalCanvas);
+  }
+
+  if (roseIntro && !motion.matches) {
+    roseIntro.addEventListener("click", () => releaseRoseIntro(true));
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && introOpen) releaseRoseIntro(true);
+    });
+    // Start the real blooming rose right on page open
+    requestAnimationFrame(() => playRoseIntro());
+  }
+
+  if (bloomReplayBtn) {
+    bloomReplayBtn.addEventListener("click", () => {
+      if (motion.matches) return;
+      playRoseIntro();
+    });
+  }
+
+  /* =========================================================
+     1. Sticky Header, Scroll-Reactive Compass-Rose & Nav Ink
      ========================================================= */
   const header = document.querySelector("#site-header");
   const navWrap = document.querySelector("header nav");
@@ -23,7 +295,11 @@
   function updateScrollState() {
     const top = window.scrollY;
     const limit = document.documentElement.scrollHeight - window.innerHeight;
-    document.documentElement.style.setProperty("--progress", (limit > 0 ? (top / limit) * 100 : 0) + "%");
+    const ratio = limit > 0 ? Math.min(1, Math.max(0, top / limit)) : 0;
+    document.documentElement.style.setProperty("--progress", (ratio * 100).toFixed(2) + "%");
+    if (!motion.matches) {
+      document.documentElement.style.setProperty("--rose-rot", (ratio * 180).toFixed(1) + "deg");
+    }
     if (header) header.classList.toggle("scrolled", top > 24);
 
     const current = navLinks
@@ -47,7 +323,7 @@
   }, { passive: true });
 
   /* =========================================================
-     2. Subtle Hero Topographic Parallax (Desktop Pointer)
+     2. Subtle Hero Topographic & Compass-Rose Parallax
      ========================================================= */
   const intro = document.querySelector(".intro");
   const topoSvg = document.querySelector(".topo-svg");
@@ -95,7 +371,7 @@
   animateKpis();
 
   /* =========================================================
-     4. Progressive Scroll Reveal (Zero Opacity Flash)
+     4. Progressive Scroll Reveal
      ========================================================= */
   const revealNodes = [...document.querySelectorAll(".reveal")];
   if ("IntersectionObserver" in window && !motion.matches) {
@@ -112,7 +388,78 @@
   }
 
   /* =========================================================
-     5. Results Switcher (Glitch-Free Crossfade + Sliding Pill)
+     5. Interactive ROSE Response Rosette (#rose-rosette)
+     ========================================================= */
+  const rosetteCard = document.querySelector("#rose-rosette");
+  if (rosetteCard) {
+    const modeButtons = [...rosetteCard.querySelectorAll("[data-rosette-mode]")];
+    const critButtons = [...rosetteCard.querySelectorAll("[data-criterion-btn]")];
+    const petals = [...rosetteCard.querySelectorAll(".petal.primary[data-criterion]")];
+    const labels = [...rosetteCard.querySelectorAll(".rosette-label[data-criterion]")];
+    const summaryEl = rosetteCard.querySelector("#rosette-summary");
+    const noteEl = rosetteCard.querySelector("#rosette-criterion-note");
+
+    const modeDescriptions = {
+      selected: "Conflicting candidate prompts retract while high-response remote-sensing descriptors bloom symmetrically across all four DAG criteria—locking a fixed PromptBank with zero model weight updates.",
+      native: "Before ROSE selection, raw native anchors under-activate overhead targets while unfiltered candidate synonyms introduce conflicting spikes (dashed grey petals) that degrade mask precision."
+    };
+
+    const criterionNotes = {
+      fidelity: "<strong>N · Response fidelity:</strong> Retains candidate prompts whose frozen SAM 3 semantic and instance masks stay coherent and confident against the native class anchor.",
+      matchability: "<strong>E · Domain matchability:</strong> Adapts generic vocabulary to overhead aerial &amp; drone visual phrasing (e.g., roofs, canopies, impervious surfaces) without retraining.",
+      protection: "<strong>S · Competition protection:</strong> Prunes overlapping synonyms that steal pixels from neighboring classes during cross-class SICH fusion.",
+      robustness: "<strong>W · Partition robustness:</strong> Requires consistent validation (4/5 fold agreement) across unlabeled target-domain splits so the compiled PromptBank generalizes."
+    };
+
+    function setRosetteMode(mode, emitPetals = false) {
+      rosetteCard.dataset.state = mode;
+      modeButtons.forEach(btn => btn.setAttribute("aria-pressed", String(btn.dataset.rosetteMode === mode)));
+      if (summaryEl && modeDescriptions[mode]) summaryEl.textContent = modeDescriptions[mode];
+      if (emitPetals && mode === "selected") {
+        const svgEl = rosetteCard.querySelector(".rosette-svg");
+        if (svgEl) {
+          const rect = svgEl.getBoundingClientRect();
+          launchLocalPetalBurst(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5, 16);
+        }
+      }
+    }
+
+    function focusCriterion(key) {
+      critButtons.forEach(btn => btn.setAttribute("aria-pressed", String(btn.dataset.criterionBtn === key)));
+      petals.forEach(p => p.classList.toggle("is-focused", p.dataset.criterion === key));
+      labels.forEach(l => l.classList.toggle("is-focused", l.dataset.criterion === key));
+      rosetteCard.querySelectorAll(".rosette-axis").forEach(ax => {
+        ax.classList.toggle("is-focused", ax.id === "axis-" + key);
+      });
+      if (noteEl && criterionNotes[key]) noteEl.innerHTML = criterionNotes[key];
+    }
+
+    modeButtons.forEach(btn => btn.addEventListener("click", () => {
+      const next = btn.dataset.rosetteMode;
+      const changed = rosetteCard.dataset.state !== next;
+      setRosetteMode(next, changed && next === "selected");
+    }));
+    critButtons.forEach(btn => btn.addEventListener("click", () => focusCriterion(btn.dataset.criterionBtn)));
+    petals.forEach(p => p.addEventListener("click", () => focusCriterion(p.dataset.criterion)));
+    labels.forEach(l => l.addEventListener("click", () => focusCriterion(l.dataset.criterion)));
+
+    // Gentle bloom-in choreography on first scroll into view
+    focusCriterion("fidelity");
+    if ("IntersectionObserver" in window && !motion.matches) {
+      rosetteCard.dataset.state = "native";
+      const bloomObs = new IntersectionObserver(entries => {
+        if (!entries[0].isIntersecting) return;
+        bloomObs.disconnect();
+        setTimeout(() => setRosetteMode("selected"), 320);
+      }, { threshold: 0.35 });
+      bloomObs.observe(rosetteCard);
+    } else {
+      setRosetteMode("selected");
+    }
+  }
+
+  /* =========================================================
+     6. Results Switcher (Glitch-Free Crossfade + Sliding Pill)
      ========================================================= */
   const modeControls = [...document.querySelectorAll("[data-mode]")];
   const switcher = document.querySelector(".results-switch");
@@ -168,7 +515,7 @@
   }
 
   /* =========================================================
-     6. Segmentation Showcase: Split-Wipe Curtain + Lidar Scan
+     7. Segmentation Showcase: Split-Wipe Curtain + Lidar Scan
      ========================================================= */
   const stage = document.querySelector("#scene-stage");
   const scenePicker = document.querySelector(".scene-picker");
@@ -181,7 +528,7 @@
   const splitDivider = document.querySelector("#split-divider");
   const splitOverlay = document.querySelector("#split-overlay");
   const splitTagLeft = document.querySelector("#split-tag-left");
-  const splitTagRight = document.querySelector("#split-tag-right");
+  const splitTagRightText = document.querySelector("#split-tag-right .tag-text");
   const layerControls = [...document.querySelectorAll("[data-layer]")];
   const layers = [...document.querySelectorAll("[data-scene-layer]")];
   const sceneStatus = document.querySelector("#scene-status");
@@ -202,7 +549,7 @@
 
   let sceneID = "vaihingen";
   let layerID = "selected";
-  let viewMode = "compare"; // "compare" | "layer"
+  let viewMode = "compare";
   let splitPct = 52;
   let timer = 0;
   let requestID = 0;
@@ -210,7 +557,6 @@
 
   const pctText = val => (100 * val).toFixed(1);
 
-  // Build scene cards with per-image gain badges
   const sceneControls = Object.entries(fullSichCases).map(([id, item]) => {
     const button = document.createElement("button");
     const head = document.createElement("div");
@@ -260,7 +606,7 @@
         : `${item.name} · ${layerNames[layerID]}`;
     }
     if (splitTagLeft) splitTagLeft.textContent = `Native + SICH · ${nPct}%`;
-    if (splitTagRight) splitTagRight.textContent = `ROSE-SAM3 · ${fPct}%`;
+    if (splitTagRightText) splitTagRightText.textContent = `ROSE-SAM3 · ${fPct}%`;
     if (sceneGainBadge) sceneGainBadge.textContent = `+${gPct} pp`;
     if (meterNative) meterNative.style.width = `${nPct}%`;
     if (meterFull) meterFull.style.width = `${fPct}%`;
@@ -374,7 +720,6 @@
     }
   }
 
-  // Split-curtain pointer dragging & keyboard scrubbing
   if (stage && splitDivider) {
     let dragging = false;
     const updateFromClientX = clientX => {
@@ -415,7 +760,6 @@
       else if (event.key === "End") { event.preventDefault(); setSplit(90); }
     });
 
-    // Gentle discovery sweep once when Showcase enters viewport
     if ("IntersectionObserver" in window && !motion.matches) {
       const sweepObs = new IntersectionObserver(entries => {
         if (!entries[0].isIntersecting || introSweepDone) return;
@@ -426,7 +770,6 @@
         const animateDemoSweep = now => {
           if (dragging || viewMode !== "compare") return;
           const t = Math.min(1, (now - start) / duration);
-          // Smooth sine excursion: 52% -> 34% -> 62% -> 50%
           const wave = 50 - Math.sin(t * Math.PI * 2) * 14 * (1 - t * 0.45);
           setSplit(wave);
           if (t < 1) requestAnimationFrame(animateDemoSweep);
@@ -457,7 +800,7 @@
   setCompareMode(true);
 
   /* =========================================================
-     7. Smooth Animated <details> Expanders
+     8. Smooth Animated <details> Expanders
      ========================================================= */
   document.querySelectorAll("details.under").forEach(details => {
     const summary = details.querySelector("summary");
@@ -493,7 +836,7 @@
   });
 
   /* =========================================================
-     8. Enhanced Lightbox (FLIP Open + Click-to-Zoom 1.8x)
+     9. Enhanced Lightbox (FLIP Open + Click-to-Zoom 1.8x)
      ========================================================= */
   const dialog = document.querySelector("#figure-dialog");
   if (dialog && typeof dialog.showModal === "function") {
@@ -543,7 +886,7 @@
   }
 
   /* =========================================================
-     9. One-Click CLI Copy Button
+     10. One-Click CLI Copy Button
      ========================================================= */
   const copyBtn = document.querySelector("#copy-cli");
   const cliSnippet = document.querySelector("#cli-snippet");
@@ -564,7 +907,7 @@
   }
 
   /* =========================================================
-     10. Resize & Initial Layout Sync
+     11. Resize & Initial Layout Sync
      ========================================================= */
   window.addEventListener("resize", () => {
     updateScrollState();
