@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seg2Sem-RS8 · Remote Sensing VQA</title>
+<style>
+body{margin:0;color:#203039;background:#f7f8f7;font:17px/1.62 system-ui,sans-serif}main{max-width:880px;margin:auto;padding:36px 22px 72px}a{color:#235774}h1{font-size:clamp(36px,7vw,68px);margin:.2em 0;line-height:1.1}h2{margin-top:2em;line-height:1.25}.intro{max-width:66ch}nav{margin:1.2em 0}nav a{margin-right:1em}figure{margin:2em 0}svg{width:100%;height:auto;background:#fff;border:1px solid #ced8db}figcaption{font-size:.9em;color:#425861}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:8px;text-align:right;border-bottom:1px solid #ced8db}th:first-child,td:first-child{text-align:left}.scroll{overflow-x:auto}
+</style>
+<main>
+<a href="https://yanghuisong.github.io/">Yanghui Song</a>
+<h1>Seg2Sem-RS8</h1>
+<p class="intro">Evaluating semantic reliability in remote sensing visual question answering. Can a model stay correct when a question is rephrased and change its answer when the proposition changes?</p>
+<nav><a href="https://github.com/YanghuiSong/Seg2Sem-RS8">Code</a><a href="https://github.com/YanghuiSong/Seg2Sem-RS8/blob/main/START_HERE.md">Reproduction</a><a href="#results">Results</a></nav>
+<figure>
+<svg viewBox="0 0 670 250" role="img" aria-labelledby="diagram"><title id="diagram">One image, three linked questions. The illustrated references are yes, yes, and no.</title>
+<g font-family="system-ui,sans-serif" fill="#203039">
+<text x="24" y="35" font-size="17" font-weight="bold">Illustrated area comparison</text>
+<rect x="24" y="55" width="157" height="132" fill="#e9eceb"/>
+<path d="M24 55H108V111H139V187H24Z" fill="#41677d"/><path d="M117 55H181V187H149V101H117Z" fill="#a6a979"/>
+<text x="24" y="215" font-size="14">Schematic class mask</text>
+<path d="M215 60H644M215 106H644M215 152H644M215 198H644" stroke="#c4ced1"/>
+<g font-size="15"><text x="218" y="88">Original</text><text x="328" y="88">More water than road?</text><text x="607" y="88">yes</text><text x="218" y="134">Paraphrase</text><text x="328" y="134">Does water cover more area?</text><text x="607" y="134">yes</text><text x="218" y="180">Contrast</text><text x="328" y="180">Less water than road?</text><text x="607" y="180">no</text></g>
+</g></svg>
+<figcaption>Water is blue and road is olive. The schema illustrates the question structure. During evaluation, each model receives the RGB image and one question.</figcaption>
+</figure>
+<h2>Benchmark</h2>
+<p>Across eight segmentation datasets, predicates over annotated regions define reference answers. Candidate selection balances yes and no within source, split, predicate, and ordered class groups. The frozen test contains 12,308 triplets and 36,924 questions.</p>
+<h2 id="results">Six-model results</h2>
+<p>Qwen3 leads in per-question accuracy. InternVL leads when both the original and meaning-changing contrast must be correct.</p>
+<div class="scroll"><table><thead><tr><th>Model</th><th>Acc (%)</th><th>IBC (%)</th><th>CBC (%)</th><th>All3 (%)</th></tr></thead><tbody>
+<tr><td>Qwen3-VL-8B</td><td>69.63</td><td>65.07</td><td>50.40</td><td>47.16</td></tr>
+<tr><td>InternVL3.5-8B</td><td>68.54</td><td>63.85</td><td>55.39</td><td>52.40</td></tr>
+<tr><td>Qwen2.5-VL-7B</td><td>64.29</td><td>60.62</td><td>35.91</td><td>31.30</td></tr>
+<tr><td>GeoChat-7B</td><td>55.45</td><td>43.21</td><td>33.30</td><td>25.56</td></tr>
+<tr><td>RS-EoT-7B</td><td>60.72</td><td>48.14</td><td>42.85</td><td>35.78</td></tr>
+<tr><td>Step3-VL-10B</td><td>63.38</td><td>56.45</td><td>51.80</td><td>48.20</td></tr>
+</tbody></table></div>
+<p>IBC requires the original and paraphrase to be correct. CBC requires the original and contrast to be correct. All3 requires all three answers to be correct.</p>
+<h2>复现</h2>
+<p>代码仓库提供八个数据源的获取与格式说明、V2 构建、六模型推理和结果复算脚本。主表已用归档预测逐题重算。原始影像和标注由各数据源提供。</p>
+</main></html>
